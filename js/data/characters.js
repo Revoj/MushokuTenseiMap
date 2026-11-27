@@ -323,3 +323,25 @@ MT.groups = {
   "demonlords":{es:"Señores demonio",en:"Demon lords"},
   "powers":{es:"Siete Grandes Poderes",en:"Seven Great Powers"}
 };
+
+/* Imágenes oficiales del anime enlazadas desde MyAnimeList (no se alojan en este repositorio).
+   Si una imagen no carga, se muestra debajo el retrato ilustrado. Personajes sin anime aún: retrato ilustrado. */
+MT.malImages = {
+  rudeus:[111245,"/images/characters/2/423667.jpg"], paul:[111339,"/images/characters/2/457576.jpg"],
+  zenith:[111735,"/images/characters/13/591596.jpg"], lilia:[111737,"/images/characters/14/593841.jpg"],
+  norn:[115149,"/images/characters/10/457761.jpg"], aisha:[115181,"/images/characters/16/274691.jpg"],
+  sylphiette:[111337,"/images/characters/10/423669.jpg"], eris:[111335,"/images/characters/15/648869.jpg"],
+  roxy:[111341,"/images/characters/16/552605.jpg"], ghislaine:[111741,"/images/characters/14/591401.jpg"],
+  ruijerd:[111739,"/images/characters/16/490046.jpg"], orsted:[115175,"/images/characters/2/457289.jpg"],
+  hitogami:[118253,"/images/characters/13/297091.jpg"], zanoba:[118241,"/images/characters/15/591591.jpg"],
+  cliff:[118271,"/images/characters/10/518423.jpg"], elinalise:[115187,"/images/characters/3/460705.jpg"],
+  talhand:[118281,"/images/characters/6/639786.jpg"], ariel:[118207,"/images/characters/12/591402.jpg"],
+  luke:[118201,"/images/characters/5/516105.jpg"], nanahoshi:[115069,"/images/characters/6/545654.jpg"],
+  perugius:[118279,"/images/characters/13/643198.jpg"], kishirika:[111745,"/images/characters/13/302260.jpg"],
+  badigadi:[118211,"/images/characters/11/637876.jpg"], gal_farion:[118215,"/images/characters/13/637878.jpg"],
+  geese:[115139,"/images/characters/16/647596.jpg"], rinia:[115185,"/images/characters/7/642433.jpg"],
+  pursena:[118251,"/images/characters/4/642434.jpg"], julie:[118243,"/images/characters/2/591589.jpg"],
+  sauros:[118149,"/images/characters/11/457315.jpg"], darius:[219430,"/images/characters/11/491687.jpg"],
+  lucie:[115183,"/images/characters/4/480105.jpg"]
+};
+MT.characters.forEach(c => { const m = MT.malImages[c.id]; if (m && !c.img) { c.mal = m[0]; c.img = "https://cdn.myanimelist.net" + m[1]; } });

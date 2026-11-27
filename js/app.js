@@ -122,7 +122,7 @@
     const rels = c.rel.filter(([r]) => C[r]).map(([r, l]) => spWrap(C[r].sp, `<a class="rel" href="#/character/${r}">${mini(C[r])}<span><b>${esc(C[r].n)}</b><small>${L(l)}</small></span></a>`)).join('');
     const evs = eventsOf(c.id);
     const content = `<div class="crumbs"><a href="#/">${u.nav.home}</a>›<a href="#/characters">${u.nav.characters}</a>›<span>${esc(c.n)}</span></div>
-      <div class="detail"><div class="portrait frame">${Art.portrait(c)}</div>
+      <div class="detail"><div class="portrait frame">${Art.portrait(c)}${c.mal ? `<a class="credit" href="https://myanimelist.net/character/${c.mal}" target="_blank" rel="noopener">${u.imgCredit} · MyAnimeList ↗</a>` : ''}</div>
       <div><div class="eyebrow">${L(RC[c.race]?.n)} · ${c.group.map(g => L(MT.groups[g])).join(' · ')}</div>
         <h1>${esc(c.n)}</h1><p class="alias">${L(c.alias)}</p>
         <div class="parch sheet"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>

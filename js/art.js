@@ -156,8 +156,8 @@ const Art = (() => {
       <rect width="400" height="500" fill="url(#${g}b)"/>
       ${magicCircle(200, 215, 175, aura, hash(c.id), .45)}
       ${Array.from({ length: 18 }, () => `<circle cx="${R() * 400}" cy="${R() * 500}" r="${R() * 2 + .6}" fill="${light(aura, .5)}" opacity="${R() * .6 + .2}"/>`).join('')}`;
-    const img = c.img ? `<image href="${c.img}" width="400" height="500" preserveAspectRatio="xMidYMid slice"/>` : '';
-    return `<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${c.n}">${bg}${img ? img : behind + back + body + face + front + extra}
+    const img = c.img ? `<image href="${c.img}" width="400" height="500" preserveAspectRatio="xMidYMin slice"/>` : '';
+    return `<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${c.n}">${bg}${behind + back + body + face + front + extra}${img}
       <rect width="400" height="500" fill="url(#${g}v)"/><defs><linearGradient id="${g}v" x1="0" y1="0" x2="0" y2="1"><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs></svg>`;
   }
 
