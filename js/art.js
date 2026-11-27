@@ -287,7 +287,7 @@ const Art = (() => {
 
   /* ---------- Iconos de línea ---------- */
   const ICON = {
-    home:'M3 11 12 4l9 7v9h-6v-6H9v6H3z', map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
+    home:'M3 11 12 4l9 7v9h-6v-6H9v6H3z', family:'M12 3v5M5 8h14M5 8v4M19 8v4M12 8v4M3 12h4v4H3zM10 12h4v4h-4zM17 12h4v4h-4zM5 16v3M19 16v3', map:'M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14',
     characters:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-7 8-7s8 3 8 7', timeline:'M12 3v18M12 7h6M12 12H6M12 17h6',
     events:'M4 5h16v15H4zM4 9h16M9 3v4M15 3v4', rankings:'M6 21V11M12 21V5M18 21v-7', nations:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',
     cosmos:'M12 12m-3 0a3 3 0 1 0 6 0 3 3 0 1 0-6 0M12 3a9 9 0 0 1 0 18M12 3a9 9 0 0 0 0 18M3 12h18', magic:'M12 2l2.5 6.5L21 9l-5 4.5L17.5 21 12 17l-5.5 4L8 13.5 3 9l6.5-.5z',

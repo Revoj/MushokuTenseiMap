@@ -7,6 +7,7 @@ Atlas fan **no oficial**, bilingüe (ES/EN), del universo de *Mushoku Tensei*: m
 ## Características
 - 🗺️ **Mapa oficial** de las novelas ligeras (traducción fan de Fajeri, enlazado desde la wiki de Fandom) con marcadores interactivos, zoom, arrastre, filtros por continente y fichas de cada lugar.
 - 🧙 **59 personajes** con retrato ilustrado, ficha, rangos, relaciones y eventos en los que aparecen.
+- 🌳 **Árbol genealógico** interactivo: casas Greyrat (Notos, Boreas), Latreia, Grimoire, Anemoi Asura, Migurdia y Superdia, con resaltado de padres, parejas e hijos y filtro por casa.
 - 📜 **Cronología** por eras y **eventos** con formato qué/cuándo/dónde/quiénes.
 - ⚔️ **Los Siete Grandes Poderes** y tabla de niveles de poder.
 - 🏰 **Reinos, razas, cosmos** (el Mundo de los Seis Rostros) y **magia/esgrima**.
@@ -29,6 +30,7 @@ Todo el contenido está en `js/data/`:
 - `world.js` — continentes, lugares (coordenadas del mapa), naciones, razas, cosmos, magia, Siete Grandes Poderes.
 - `characters.js` — personajes (rasgos del retrato en `look`).
 - `history.js` — eras y eventos.
+- `family.js` — árbol genealógico (personas, coordenadas en el lienzo y uniones).
 
 Las imágenes de MyAnimeList están en `MT.malImages` (al final de `characters.js`); las de lugares y continentes, en el campo `img` de `world.js`; el mapa, en `MAP` dentro de `art.js`. Cada entrada acepta además un campo opcional `img:"assets/img/archivo.jpg"` para usar una imagen propia en lugar de la ilustración generada.
 Los textos de interfaz están en `js/i18n.js`.

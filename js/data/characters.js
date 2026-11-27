@@ -522,3 +522,21 @@ MT.malImages = {
   lucie:[115183,"/images/characters/4/480105.jpg"]
 };
 MT.characters.forEach(c => { const m = MT.malImages[c.id]; if (m && !c.img) { c.mal = m[0]; c.img = "https://cdn.myanimelist.net" + m[1]; } });
+
+/* Personajes sin imagen en MyAnimeList: imagen de la wiki de Mushoku Tensei en Fandom (anime o ilustración de las novelas). */
+MT.fandomImages = {
+  atofe:"1/1d/Atofe-Anime-Fullbody.png/revision/latest/scale-to-width-down/600?cb=20260810235800",
+  randolph:"c/c3/Randolf.jpg/revision/latest/scale-to-width-down/600?cb=20211009170848",
+  alexander:"f/fa/Kalman_III_%281%29.png/revision/latest/scale-to-width-down/600?cb=20250127015311",
+  laplace:"7/72/Mushoku_Tensei_Laplace.jpg/revision/latest/scale-to-width-down/600?cb=20180117190211",
+  reida:"9/98/Reida-Anime-FullBody.png/revision/latest/scale-to-width-down/600?cb=20260620072136",
+  auber:"b/b5/Auber-Anime-FullBody.png/revision/latest/scale-to-width-down/600?cb=20260620071129",
+  lara:"2/22/Lara-Greyrat-Childhood-MT-LN-V26.jpg/revision/latest/scale-to-width-down/600?cb=20220910023853",
+  isolde:"b/bd/Isolde-Anime-FullBody.png/revision/latest/scale-to-width-down/600?cb=20260620071357",
+  jino:"9/98/Jino_Britts_main.jpg/revision/latest/scale-to-width-down/600?cb=20250417223308",
+  sandor:"1/1d/Kalman_II_LN_Sirotaka.png/revision/latest/scale-to-width-down/600?cb=20201218123150",
+  dohga:"1/15/Doga_LN_Sirotaka.png/revision/latest/scale-to-width-down/600?cb=20201218123445",
+  ars_g:"8/8d/RDT_20220909_2239051517813253476826887.jpg/revision/latest/scale-to-width-down/600?cb=20220910024322",
+  sieghart:"9/98/RDT_20220909_223932482700614289498387.jpg/revision/latest/scale-to-width-down/600?cb=20220910024334"
+};
+MT.characters.forEach(c => { const f = MT.fandomImages[c.id]; if (f && !c.img) c.img = "https://static.wikia.nocookie.net/mushokutensei/images/" + f; });

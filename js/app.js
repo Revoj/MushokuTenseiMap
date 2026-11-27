@@ -26,7 +26,7 @@
   const eventsOf = cid => MT.events.filter(e => e.who.includes(cid));
 
   /* ---------- Navegación ---------- */
-  const NAV = ['map', 'characters', 'timeline', 'events', 'rankings', 'nations', 'cosmos', 'magic'];
+  const NAV = ['map', 'characters', 'family', 'timeline', 'events', 'rankings', 'nations', 'cosmos', 'magic'];
   function renderNav() {
     $('#mainnav').innerHTML = NAV.map(k => `<a href="#/${k}" data-k="${k}">${Art.icon(k)}<span>${U().nav[k]}</span></a>`).join('');
     markNav();
@@ -53,7 +53,7 @@
 
   function viewHome() {
     const u = U();
-    const pt = { map: ['mountain', 'm'], characters: ['night', 'c'], timeline: ['myth', 't'], events: ['war', 'e'], rankings: ['catastrophe', 'r'], nations: ['capital', 'n'], cosmos: ['myth', 'k'], magic: ['school', 'g'] };
+    const pt = { map: ['mountain', 'm'], characters: ['night', 'c'], family: ['capital', 'f'], timeline: ['myth', 't'], events: ['war', 'e'], rankings: ['catastrophe', 'r'], nations: ['capital', 'n'], cosmos: ['myth', 'k'], magic: ['school', 'g'] };
     const sym = { characters: 'star', rankings: 'swords', cosmos: 'circle', magic: 'flame', timeline: 'candle', events: 'eye', nations: 'crown', map: 'path' };
     return `<section class="hero"><div class="hero-art">${Art.hero()}</div>
       <div class="hero-inner"><div class="eyebrow">${u.heroEyebrow}</div><h1>${u.heroTitle}</h1><p class="lead">${u.heroLead}</p>
@@ -124,7 +124,7 @@
     const content = `<div class="crumbs"><a href="#/">${u.nav.home}</a>›<a href="#/characters">${u.nav.characters}</a>›<span>${esc(c.n)}</span></div>
       <div class="detail"><div class="portrait frame">${Art.portrait(c)}${c.mal ? `<a class="credit" href="https://myanimelist.net/character/${c.mal}" target="_blank" rel="noopener">${u.imgCredit} · MyAnimeList ↗</a>` : ''}</div>
       <div><div class="eyebrow">${L(RC[c.race]?.n)} · ${c.group.map(g => L(MT.groups[g])).join(' · ')}</div>
-        <h1>${esc(c.n)}</h1><p class="alias">${L(c.alias)}</p>
+        <h1>${esc(c.n)}</h1><p class="alias">${L(c.alias)}</p>${MT.family.people.some(p => p.c === c.id) ? `<p><a class="btn ghost small" href="#/family?f=${c.id}">${Art.icon('family')} ${u.inTree}</a></p>` : ''}
         <div class="parch sheet"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
         <div class="parch sheet"><h3>${u.bioT}</h3><div class="bio"><p>${L(c.bio)}</p></div></div>
         ${rels ? `<h2 class="sec">${u.relations}</h2><div class="rel-list">${rels}</div>` : ''}
@@ -335,9 +335,106 @@
 
   const viewNotFound = () => `<section class="page"><div class="empty"><div style="max-width:260px;margin:0 auto">${Art.emblem('circle', '#6fe0d2', 9)}</div><p>${U().notFound}</p><a class="btn" href="#/">${U().nav.home}</a></div></section>`;
 
+  /* --- Árbol genealógico --- */
+  let ftZoom = null;
+  function viewFamily(params) {
+    const u = U(), F = MT.family, H = F.houses, RR = F.races, R = 38;
+    const pos = Object.fromEntries(F.people.map(p => [p.id, p]));
+    const rad = p => p.big ? 48 : R;
+    const nm = p => p.c && C[p.c] ? C[p.c].n : L(p.n);
+    const silhouette = col => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${Art.light(col, .55)}"/><circle cx="50" cy="40" r="18" fill="${Art.mix(col, '#ffffff', .25)}"/><path d="M16 100c2-22 16-34 34-34s32 12 34 34z" fill="${Art.mix(col, '#ffffff', .25)}"/></svg>`;
+    const raceDot = r => { const n = r.length; return `conic-gradient(${r.map((k, i) => `${RR[k].col} ${i / n * 100}% ${(i + 1) / n * 100}%`).join(',')})`; };
+    // líneas
+    let lines = '';
+    F.unions.forEach((un, i) => {
+      const A = pos[un.a], B = pos[un.b]; if (!A || !B) return;
+      const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
+      const kids = un.kids.map(k => pos[k]).filter(Boolean);
+      let d = '';
+      if (kids.length) {
+        const top = k => k.y - rad(k) - 4;
+        const by = un.by ?? Math.min(...kids.map(top)) - 22;
+        if (by > my + 10) {
+          const xs = kids.map(k => k.x).concat(mx);
+          d += `M${mx} ${my}V${by}M${Math.min(...xs)} ${by}H${Math.max(...xs)}`;
+          kids.forEach(k => d += `M${k.x} ${by}V${top(k)}`);
+        } else kids.forEach(k => d += `M${mx} ${my}H${k.x}V${top(k)}`);
+      }
+      const sp = un.sp ? ' sp-line' : '';
+      lines += `<g class="fu${sp}" data-u="${i}"><path class="couple" d="M${A.x} ${A.y}L${B.x} ${B.y}"/>${d ? `<path class="kids" d="${d}"/>` : ''}
+        <path class="heart" transform="translate(${mx} ${my - 2}) scale(1.1)" d="M0 7C-8 1-12-3-12-7a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-4 8-12 14z"/></g>`;
+    });
+    const nodes = F.people.map(p => {
+      const ch = p.c && C[p.c], col = H[p.h].col;
+      const av = ch ? Art.portrait(ch) : p.mal ? `<img src="https://cdn.myanimelist.net${p.mal}" alt="" loading="lazy">` : silhouette(col);
+      const inner = `<${ch ? `a href="#/character/${ch.id}"` : 'div'} class="fnode${p.unk ? ' unk' : ''}${p.multi ? ' multi' : ''}${p.big ? ' big' : ''}" data-id="${p.id}" tabindex="0" style="--hc:${col}">
+        <span class="fav">${av}${p.unk && !p.multi ? '<i>?</i>' : ''}</span><span class="frace" style="background:${raceDot(p.r)}" title="${p.r.map(k => L(RR[k].n)).join(' · ')}"></span>
+        <span class="fname">${esc(nm(p))}</span></${ch ? 'a' : 'div'}>`;
+      return `<div class="fpos" style="left:${p.x}px;top:${p.y}px">${spWrap(p.sp || (ch && ch.sp), inner)}</div>`;
+    }).join('');
+    const banners = Object.entries(H).filter(([, h]) => h.banner).map(([k, h]) => `<div class="ft-banner" style="left:${h.banner[0]}px;top:${h.banner[1]}px;--hc:${h.col}">${L(h.n)}</div>`).join('');
+    const legend = `<div class="ft-legend parch">
+      <div><b>${u.ftHouses}</b><div class="ft-chips"><button class="chip on" data-h="">${u.ftAll}</button>${Object.entries(H).map(([k, h]) => `<button class="chip" data-h="${k}"><i style="background:${h.col}"></i>${L(h.n)}</button>`).join('')}</div></div>
+      <div><b>${u.ftRaces}</b><div class="ft-keys">${Object.values(RR).map(r => `<span><i style="background:${r.col}"></i>${L(r.n)}</span>`).join('')}
+        <span><svg viewBox="-13 -10 26 26" width="16" height="16"><path fill="#e2287a" d="M0 7C-8 1-12-3-12-7a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-4 8-12 14z"/></svg>${u.ftUnion}</span>
+        <span><i class="dash"></i>${u.ftUnknown}</span></div></div></div>`;
+    const body = `${legend}
+      <div class="ft-wrap"><div class="ft-tools"><button id="ftIn" aria-label="Zoom +">+</button><button id="ftOut" aria-label="Zoom −">−</button><button id="ftFit">${u.ftFit}</button></div>
+      <div class="ft-view parch" id="ftView"><div class="ft-sizer" id="ftSizer"><div class="ft-canvas" id="ftCanvas" style="width:${F.w}px;height:${F.h}px">
+        ${banners}<svg class="ft-lines" viewBox="0 0 ${F.w} ${F.h}" width="${F.w}" height="${F.h}">${lines}</svg>${nodes}
+      </div></div></div></div>
+      <p class="note">${u.ftNote}</p>`;
+    return page(u.nav.family, u.ftTitle, u.ftLead, body);
+  }
+  function bindFamily(params) {
+    const F = MT.family, view = $('#ftView'), sizer = $('#ftSizer'), canvas = $('#ftCanvas');
+    if (!view) return;
+    const fit = () => Math.max(.42, Math.min(1, (view.clientWidth - 8) / F.w));
+    const set = z => { ftZoom = Math.max(.3, Math.min(1.6, z)); canvas.style.transform = `scale(${ftZoom})`; sizer.style.width = F.w * ftZoom + 'px'; sizer.style.height = F.h * ftZoom + 'px'; };
+    const zoomAt = (z, cx = view.clientWidth / 2, cy = view.clientHeight / 2) => {
+      const ox = (view.scrollLeft + cx) / ftZoom, oy = (view.scrollTop + cy) / ftZoom; set(z);
+      view.scrollLeft = ox * ftZoom - cx; view.scrollTop = oy * ftZoom - cy; };
+    set(ftZoom ?? fit());
+    $('#ftIn').onclick = () => zoomAt(ftZoom * 1.25); $('#ftOut').onclick = () => zoomAt(ftZoom / 1.25); $('#ftFit').onclick = () => set(fit());
+    view.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = view.getBoundingClientRect(); zoomAt(ftZoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
+    // arrastrar para desplazarse
+    let drag = null, moved = false;
+    view.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; moved = false; });
+    window.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) { moved = true; view.classList.add('drag'); } view.scrollLeft = drag.l - dx; view.scrollTop = drag.t - dy; });
+    window.addEventListener('pointerup', () => { drag = null; view.classList.remove('drag'); });
+    view.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    // resaltar parientes
+    const rel = id => { const ids = new Set([id]), us = new Set();
+      F.unions.forEach((u, i) => { if (u.a === id || u.b === id || u.kids.includes(id)) { us.add(i); ids.add(u.a); ids.add(u.b); if (u.a === id || u.b === id) u.kids.forEach(k => ids.add(k)); } });
+      return { ids, us }; };
+    const clear = () => { canvas.classList.remove('focus'); $$('.hl', canvas).forEach(x => x.classList.remove('hl')); };
+    const focus = ({ ids, us }) => { clear(); canvas.classList.add('focus');
+      $$('.fnode', canvas).forEach(n => ids.has(n.dataset.id) && n.closest('.fpos').classList.add('hl'));
+      $$('.fu', canvas).forEach(g => us.has(+g.dataset.u) && g.classList.add('hl')); };
+    let pinned = null;
+    $$('.fnode', canvas).forEach(n => {
+      n.addEventListener('mouseenter', () => !pinned && focus(rel(n.dataset.id)));
+      n.addEventListener('mouseleave', () => !pinned && clear());
+      n.addEventListener('focus', () => focus(rel(n.dataset.id)));
+      n.addEventListener('blur', () => !pinned && clear());
+    });
+    $$('.ft-chips .chip').forEach(b => b.onclick = () => {
+      $$('.ft-chips .chip').forEach(x => x.classList.toggle('on', x === b));
+      const h = b.dataset.h; pinned = h || null;
+      if (!h) return clear();
+      const ids = new Set(F.people.filter(p => p.h === h).map(p => p.id)), us = new Set();
+      F.unions.forEach((u, i) => { if (ids.has(u.a) || ids.has(u.b)) us.add(i); });
+      focus({ ids, us });
+    });
+    view.addEventListener('click', e => { if (e.target.closest('.fnode')) return; pinned = null; clear(); $$('.ft-chips .chip').forEach(x => x.classList.toggle('on', !x.dataset.h)); });
+    // ?f=id → centrar y resaltar
+    const f = params.get && params.get('f'), p = f && F.people.find(x => x.id === f || x.c === f);
+    if (p) { pinned = p.id; focus(rel(p.id)); view.scrollLeft = p.x * ftZoom - view.clientWidth / 2; view.scrollTop = p.y * ftZoom - view.clientHeight / 2; }
+  }
+
   /* ---------- Router ---------- */
   const ROUTES = {
-    '': [viewHome], map: [viewMap, bindMap], characters: [viewCharacters, bindCharacters], character: [viewCharacter],
+    '': [viewHome], map: [viewMap, bindMap], characters: [viewCharacters, bindCharacters], character: [viewCharacter], family: [viewFamily, bindFamily],
     place: [viewPlace], timeline: [viewTimeline, bindTimeline], events: [viewEvents, bindEvents], event: [viewEvent],
     rankings: [viewRankings], nations: [viewNations], cosmos: [viewCosmos, bindCosmos], magic: [viewMagic]
   };
