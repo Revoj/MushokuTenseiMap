@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atlas del Mundo de los Seis Rostros · Mushoku Tensei Fan Atlas</title>
+<meta name="description" content="Atlas fan no oficial del universo de Mushoku Tensei: mundo, personajes, historia, línea del tiempo, eventos, rankings y reinos. ES/EN.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .55  0 0 0 0 .42  0 0 0 0 .25  0 0 0 .18 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>
+    <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="9"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+    <filter id="glow"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+</svg>
+
+<a class="skip" href="#main" data-i18n="skip">Saltar al contenido</a>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="Inicio">
+    <span class="brand-sigil" aria-hidden="true"></span>
+    <span class="brand-text"><b>Atlas</b><small data-i18n="brandSub">del Mundo de los Seis Rostros</small></span>
+  </a>
+  <nav class="mainnav" id="mainnav" aria-label="Principal"></nav>
+  <div class="tools">
+    <button class="tool search-btn" id="searchBtn" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span data-i18n="search">Buscar</span><kbd>/</kbd></button>
+    <button class="tool" id="spoilerBtn" aria-pressed="false" title="Spoilers"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span id="spoilerLbl">Spoilers</span></button>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button data-lang="es">ES</button><button data-lang="en">EN</button>
+    </div>
+    <button class="tool menu-btn" id="menuBtn" aria-label="Menú"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<div class="search-layer" id="searchLayer" hidden>
+  <div class="search-box" role="dialog" aria-modal="true" aria-label="Buscar">
+    <input id="searchInput" type="search" autocomplete="off" spellcheck="false">
+    <ul id="searchResults" role="listbox"></ul>
+    <p class="search-hint" data-i18n="searchHint">↑↓ para moverte · Enter para abrir · Esc para cerrar</p>
+  </div>
+</div>
+
+<footer class="foot">
+  <p data-i18n="footer">Atlas fan no oficial, sin ánimo de lucro. Mushoku Tensei © Rifujin na Magonote / MF Books / Kadokawa. Todas las ilustraciones de este sitio son originales y generadas en el navegador.</p>
+</footer>
+
+<script src="js/data/world.js"></script>
+<script src="js/data/characters.js"></script>
+<script src="js/data/history.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
