@@ -156,7 +156,8 @@
     const u = U(), p = P[pid], side = $('#side'); if (!side) return;
     if (!p) {
       const c = CT[mapState.c];
-      side.innerHTML = c ? `<div class="sp-art">${Art.scene({ demon: 'ruin', milis: 'forest', central: 'village', begaritt: 'desert', heaven: 'sky' }[c.id], c.id)}</div><div class="sp-body"><div class="eyebrow">${u.continent}</div><h3>${L(c.n)}</h3><p>${L(c.d)}</p></div>`
+      const sc = c && Art.scene({ demon: 'ruin', milis: 'forest', central: 'village', begaritt: 'desert', heaven: 'sky' }[c.id], c.id);
+      side.innerHTML = c ? `<div class="sp-art">${c.img ? Art.photo(c.img, sc) : sc}</div><div class="sp-body"><div class="eyebrow">${u.continent}</div><h3>${L(c.n)}</h3><p>${L(c.d)}</p></div>`
         : `<div class="sp-art">${Art.scene('mountain', 'side')}</div><div class="sp-body"><h3>${u.mapTitle}</h3><p>${MT.continents.map(c => `<a href="#/map?c=${c.id}">${L(c.n)}</a>`).join(' · ')}</p></div>`;
       return;
     }
@@ -172,17 +173,18 @@
     pins.innerHTML = MT.places.map(p => `<g class="pin ${mapState.c !== 'all' && p.c !== mapState.c ? 'dim' : ''} ${mapState.sel === p.id ? 'sel' : ''}" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(L(p.n))}">
       <circle cx="${p.x}" cy="${p.y}" r="22" fill="#d4ac55" opacity=".3"/>
       <circle class="p" cx="${p.x}" cy="${p.y}" r="9" fill="${p.type === 'capital' ? '#8d2b2b' : p.type === 'dungeon' ? '#3a2550' : '#2a1d12'}" stroke="#f3d78f" stroke-width="2"/>
-      <text x="${p.x + 15}" y="${p.y + 6}">${esc(L(p.n))}</text></g>`).join('');
+      <text x="${p.x + 15}" y="${p.y + 5}">${esc(L(p.n))}</text></g>`).join('');
     const apply = () => view.setAttribute('transform', `translate(${mapState.x} ${mapState.y}) scale(${mapState.s})`);
-    const zoom = (f, cx = 800, cy = 500) => { const ns = Math.min(5, Math.max(1, mapState.s * f)); mapState.x = cx - (cx - mapState.x) * (ns / mapState.s); mapState.y = cy - (cy - mapState.y) * (ns / mapState.s); mapState.s = ns; clamp(); apply(); };
-    const clamp = () => { const s = mapState.s; mapState.x = Math.min(0, Math.max(1600 - 1600 * s, mapState.x)); mapState.y = Math.min(0, Math.max(1000 - 1000 * s, mapState.y)); };
-    const toSvg = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * 1600, (e.clientY - r.top) / r.height * 1000]; };
+    const MW = Art.MAP.w, MH = Art.MAP.h;
+    const zoom = (f, cx = MW / 2, cy = MH / 2) => { const ns = Math.min(5, Math.max(1, mapState.s * f)); mapState.x = cx - (cx - mapState.x) * (ns / mapState.s); mapState.y = cy - (cy - mapState.y) * (ns / mapState.s); mapState.s = ns; clamp(); apply(); };
+    const clamp = () => { const s = mapState.s; mapState.x = Math.min(0, Math.max(MW - MW * s, mapState.x)); mapState.y = Math.min(0, Math.max(MH - MH * s, mapState.y)); };
+    const toSvg = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * MW, (e.clientY - r.top) / r.height * MH]; };
     apply();
     $('#zin').onclick = () => zoom(1.4); $('#zout').onclick = () => zoom(1 / 1.4); $('#zreset').onclick = () => { mapState.s = 1; mapState.x = 0; mapState.y = 0; apply(); };
     stage.addEventListener('wheel', e => { e.preventDefault(); const [x, y] = toSvg(e); zoom(e.deltaY < 0 ? 1.2 : 1 / 1.2, x, y); }, { passive: false });
     let drag = null, moved = false;
     svg.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, ox: mapState.x, oy: mapState.y }; moved = false; });
-    window.onpointermove = e => { if (!drag) return; const r = svg.getBoundingClientRect(), k = 1600 / r.width; const dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k; if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; stage.classList.add('drag'); } mapState.x = drag.ox + dx; mapState.y = drag.oy + dy; clamp(); apply(); };
+    window.onpointermove = e => { if (!drag) return; const r = svg.getBoundingClientRect(), k = MW / r.width; const dx = (e.clientX - drag.x) * k, dy = (e.clientY - drag.y) * k; if (Math.abs(dx) + Math.abs(dy) > 4) { moved = true; stage.classList.add('drag'); } mapState.x = drag.ox + dx; mapState.y = drag.oy + dy; clamp(); apply(); };
     window.onpointerup = () => { drag = null; stage.classList.remove('drag'); };
     const select = id => { mapState.sel = id; $$('.pin', pins).forEach(g => g.classList.toggle('sel', g.dataset.p === id)); sidePanel(id); };
     $$('.pin', pins).forEach(g => {

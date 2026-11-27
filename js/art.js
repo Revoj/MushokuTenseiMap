@@ -250,7 +250,8 @@ const Art = (() => {
     const H = 360, W = ratio === '21/8' ? 945 : ratio === '3/2' ? 540 : 640;
     return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${landscape(type, seed, { w: W })}${overlay}</svg>`;
   };
-  const placeArt = (p, ratio) => p.img ? `<img src="${p.img}" alt="" loading="lazy">` : scene(p.type, p.id, ratio);
+  const photo = (url, fallback) => `<div class="pimg">${fallback}<img src="${url}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></div>`;
+  const placeArt = (p, ratio) => p.img ? photo(p.img, scene(p.type, p.id, ratio)) : scene(p.type, p.id, ratio);
 
   const EV_SCENE = { myth: 'myth', war: 'war', catastrophe: 'catastrophe', politics: 'capital', journey: null, birth: 'village', death: 'night', bond: null, battle: 'war', discovery: null };
   const EV_SYM = { myth: 'circle', war: 'swords', catastrophe: 'spark', politics: 'crown', journey: 'path', birth: 'star', death: 'candle', bond: 'rings', battle: 'swords', discovery: 'eye' };
@@ -296,55 +297,18 @@ const Art = (() => {
   };
   const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[n] || ICON.magic}"/></svg>`;
 
-  /* ---------- Mapa del mundo ---------- */
-  function worldMap(continents) {
+  /* ---------- Mapa del mundo ----------
+     Mapa oficial de las novelas (traducción fan), enlazado desde la wiki de Fandom.
+     El viewBox cubre solo el marco del mapa; MAP_IMG se encuadra con un desplazamiento. */
+  const MAP = { w: 1600, h: 1118, img: 'https://static.wikia.nocookie.net/mushokutensei/images/3/32/MAP-MUSHOKU-TENSEI-FIX.jpg/revision/latest/scale-to-width-down/3200?cb=20230531150513',
+    ix: -140.6, iy: -120.4, iw: 1882.1, ih: 1359.4 };
+  function worldMap() {
     const g = id('m');
-    let waves = '';
-    const R = rng(77);
-    for (let i = 0; i < 70; i++) { const x = R() * 1600, y = R() * 1000; waves += `<path d="M${x} ${y} q8 -6 16 0 t16 0" fill="none" stroke="#7a6a4a" stroke-width="1.2" opacity=".35"/>`; }
-    const coast = b => {
-      const [cx, cy, rx, ry, seed] = b, R2 = rng(seed), n = 64, ph = [R2() * 6, R2() * 6, R2() * 6];
-      const pts = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2;
-        const k = 1 + .09 * Math.sin(a * 3 + ph[0]) + .06 * Math.sin(a * 7 + ph[1]) + .04 * Math.sin(a * 13 + ph[2]) + (R2() - .5) * .07;
-        return [cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]; });
-      let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)} `;
-      for (let i = 0; i < n; i++) { const p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
-        d += `C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(1)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)} `; }
-      return d + 'Z';
-    };
-    const isles = [[560, 560, 22, 12, 41], [1140, 470, 30, 16, 42], [470, 470, 18, 12, 43], [1540, 600, 26, 40, 44], [90, 470, 34, 22, 45], [1000, 960, 40, 16, 46]]
-      .map(b => `<path d="${coast(b)}" fill="#cbb98a" stroke="#4a3622" stroke-width="2"/>`).join('');
-    const conts = isles + continents.map(c => {
-      if (c.blob) c = { ...c, shape: coast(c.blob) };
-      return `<g class="cont" data-c="${c.id}">
-        <path d="${c.shape}" fill="#6a5534" opacity=".25" transform="translate(6 8)" filter="url(#rough)"/>
-        <path d="${c.shape}" fill="none" stroke="#4a3622" stroke-width="1" opacity=".35" transform="translate(${(c.label[0]) * -.03} ${(c.label[1]) * -.03}) scale(1.03)"/>
-        <path d="${c.shape}" fill="${c.color}" stroke="#4a3622" stroke-width="2.5" filter="url(#rough)"/>
-        <path d="${c.shape}" fill="url(#${g}h)" opacity=".55" filter="url(#rough)"/>
-        <text class="cont-label" x="${c.label[0]}" y="${c.label[1]}" text-anchor="middle" data-i18n-cont="${c.id}"></text></g>`;
-    }).join('');
-    // decoraciones: montañas y bosques dibujados
-    let deco = '';
-    const mts = [[740, 300], [770, 290], [800, 305], [1290, 210], [1320, 200], [1420, 860], [1390, 850], [850, 190], [870, 180]];
-    mts.forEach(([x, y]) => deco += `<path d="M${x - 16} ${y + 12} L${x} ${y - 14} L${x + 16} ${y + 12}" fill="#8a7050" stroke="#4a3622" stroke-width="1.6"/><path d="M${x - 5} ${y - 6} L${x} ${y - 14} L${x + 5} ${y - 6}" fill="#f4f1ea"/>`);
-    const trees = [[600, 640], [620, 660], [650, 630], [670, 655], [590, 670], [700, 640], [630, 690], [1100, 230], [1040, 250]];
-    trees.forEach(([x, y]) => deco += `<path d="M${x} ${y - 14} L${x + 9} ${y + 6} L${x - 9} ${y + 6}Z" fill="#4f7a3a" stroke="#2e4a22" stroke-width="1.2"/>`);
-    const dunes = [[230, 200], [300, 240], [200, 290], [340, 180]];
-    dunes.forEach(([x, y]) => deco += `<path d="M${x - 20} ${y} q20 -14 40 0" fill="none" stroke="#8a6a3a" stroke-width="1.6"/>`);
-    // rosa de los vientos
-    const rose = `<g transform="translate(1460 470)" opacity=".85"><circle r="60" fill="none" stroke="#4a3622" stroke-width="1.5"/><circle r="48" fill="none" stroke="#4a3622" stroke-dasharray="3 4"/>
-      <path d="M0 -70 L10 -10 L0 0 L-10 -10Z M0 70 L10 10 L0 0 L-10 10Z M-70 0 L-10 -10 L0 0 L-10 10Z M70 0 L10 -10 L0 0 L10 10Z" fill="#8d2b2b" stroke="#4a3622"/>
-      <path d="M0 -70 L10 -10 L0 0Z M0 70 L-10 10 L0 0Z M-70 0 L-10 10 L0 0Z M70 0 L10 -10 L0 0Z" fill="#f1e4c6"/>
-      <text y="-78" text-anchor="middle" font-family="Cinzel" font-weight="700" font-size="18" fill="#4a3622">N</text></g>`;
-    // serpiente marina decorativa
-    const serpent = `<g opacity=".5" fill="none" stroke="#4a3622" stroke-width="2.5"><path d="M820 960 c20 -30 40 -30 60 0 c20 30 40 30 60 0 c20 -30 40 -30 60 0"/><path d="M1000 960 l14 -10 l-2 14z" fill="#4a3622"/></g>
-      <g opacity=".5" transform="translate(110 620)" fill="none" stroke="#4a3622" stroke-width="2"><path d="M0 40 L70 40 L58 58 L12 58Z"/><path d="M34 40 V-10 L64 32Z"/><path d="M30 40 V0 L6 34Z"/></g>`;
-    const frame = `<rect x="8" y="8" width="1584" height="984" fill="none" stroke="#4a3622" stroke-width="3"/><rect x="20" y="20" width="1560" height="960" fill="none" stroke="#8f6b25" stroke-width="1.2"/>`;
-    return `<svg id="worldsvg" viewBox="0 0 1600 1000" xmlns="http://www.w3.org/2000/svg">
-      <defs><radialGradient id="${g}s" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#e9dbb7"/><stop offset="1" stop-color="#b89c68"/></radialGradient>
-      <radialGradient id="${g}h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>
-      <g id="mapview"><rect width="1600" height="1000" fill="url(#${g}s)"/><rect width="1600" height="1000" filter="url(#paper)" fill="#fff" opacity=".6"/>
-      ${waves}${serpent}${conts}${deco}<g id="pins"></g>${rose}${frame}</g></svg>`;
+    return `<svg id="worldsvg" viewBox="0 0 ${MAP.w} ${MAP.h}" xmlns="http://www.w3.org/2000/svg">
+      <defs><radialGradient id="${g}s" cx=".5" cy=".5" r=".75"><stop offset="0" stop-color="#1c3550"/><stop offset="1" stop-color="#0d1a2a"/></radialGradient></defs>
+      <g id="mapview"><rect width="${MAP.w}" height="${MAP.h}" fill="url(#${g}s)"/>
+      <image href="${MAP.img}" x="${MAP.ix}" y="${MAP.iy}" width="${MAP.iw}" height="${MAP.ih}" preserveAspectRatio="none"/>
+      <g id="pins"></g></g></svg>`;
   }
 
   /* ---------- Cosmología: hexagrama de seis mundos ---------- */
@@ -387,5 +351,5 @@ const Art = (() => {
       <rect y="560" width="1600" height="340" fill="url(#hf)"/></svg>`;
   }
 
-  return { portrait, landscape, scene, placeArt, eventArt, crest, emblem, schoolArt, icon, worldMap, cosmos, hero, magicCircle, mix, light, dark, hash };
+  return { portrait, landscape, scene, placeArt, eventArt, crest, emblem, schoolArt, icon, worldMap, MAP, photo, cosmos, hero, magicCircle, mix, light, dark, hash };
 })();

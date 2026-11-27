@@ -226,7 +226,7 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 /* ---------------- Mapa ---------------- */
 .map-wrap{display:grid;grid-template-columns:1fr 360px;gap:1.2rem}
 @media (max-width:1000px){.map-wrap{grid-template-columns:1fr}}
-.map-stage{position:relative;overflow:hidden;aspect-ratio:16/10;cursor:grab;touch-action:none;padding:0}
+.map-stage{position:relative;overflow:hidden;aspect-ratio:1600/1118;background:#0d1a2a;cursor:grab;touch-action:none;padding:0}
 .map-stage.drag{cursor:grabbing}
 .map-stage > svg{width:100%;height:100%}
 .map-controls{position:absolute;right:.7rem;top:.7rem;display:flex;flex-direction:column;gap:.35rem;z-index:2}
@@ -238,8 +238,8 @@ h2.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(
 .pin circle.p{transition:r .2s}
 .pin:hover circle.p,.pin.sel circle.p{r:13}
 .pin.sel circle:first-child{fill:#8d2b2b;opacity:.45}
-.pin text{font:700 17px var(--f-head);fill:#2a1d12;paint-order:stroke;stroke:#f1e4c6;stroke-width:5px}
-.pin:hover text,.pin.sel text{fill:#8d2b2b}
+.pin text{font:700 15px var(--f-head);fill:#fff4d6;paint-order:stroke;stroke:#150e06;stroke-width:4.5px;stroke-linejoin:round}
+.pin:hover text,.pin.sel text{fill:#f3d78f}
 .pin.dim{opacity:.18}
 .cont-label{font:700 22px var(--f-title);fill:rgba(74,54,34,.55);letter-spacing:.15em;pointer-events:none}
 .side-panel{padding:0;overflow:hidden;align-self:start;position:sticky;top:80px}
@@ -400,3 +400,8 @@ body:not(.show-spoilers) .spoiler::after{
   .lang button{padding:.4rem .45rem}
   .mainnav{inset:50px 0 auto 0}
 }
+
+/* fotos oficiales con ilustración de respaldo debajo */
+.pimg{position:relative;width:100%;height:100%;overflow:hidden}
+.pimg>svg{width:100%;height:100%;display:block}
+.pimg>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}

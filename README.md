@@ -5,13 +5,13 @@ Atlas fan **no oficial**, bilingüe (ES/EN), del universo de *Mushoku Tensei*: m
 *Unofficial bilingual (ES/EN) fan atlas of the Mushoku Tensei universe.*
 
 ## Características
-- 🗺️ **Mapa interactivo** con zoom, arrastre, filtros por continente y fichas de cada lugar.
-- 🧙 **38 personajes** con retrato ilustrado, ficha, rangos, relaciones y eventos en los que aparecen.
+- 🗺️ **Mapa oficial** de las novelas ligeras (traducción fan de Fajeri, enlazado desde la wiki de Fandom) con marcadores interactivos, zoom, arrastre, filtros por continente y fichas de cada lugar.
+- 🧙 **59 personajes** con retrato ilustrado, ficha, rangos, relaciones y eventos en los que aparecen.
 - 📜 **Cronología** por eras y **eventos** con formato qué/cuándo/dónde/quiénes.
 - ⚔️ **Los Siete Grandes Poderes** y tabla de niveles de poder.
 - 🏰 **Reinos, razas, cosmos** (el Mundo de los Seis Rostros) y **magia/esgrima**.
 - 🔎 Búsqueda global (`/` o `Ctrl+K`), modo **spoilers** activable, ES/EN y diseño adaptable a móvil.
-- 🎨 **31 personajes con su imagen oficial del anime**, enlazada desde MyAnimeList (no se aloja en el repositorio); si no carga, o el personaje aún no sale en el anime, se muestra un retrato SVG original. Lugares, eventos y escudos son ilustraciones SVG originales generadas en el navegador.
+- 🎨 **Imágenes oficiales**: 46 personajes con su imagen del anime (MyAnimeList) y 16 lugares con capturas del anime y del manga (wiki de Mushoku Tensei en Fandom). Se enlazan, no se alojan en el repositorio; si una no carga, o no existe, se muestra una ilustración SVG original.
 
 ## Uso
 Es un sitio estático, sin dependencias ni compilación:
@@ -30,7 +30,7 @@ Todo el contenido está en `js/data/`:
 - `characters.js` — personajes (rasgos del retrato en `look`).
 - `history.js` — eras y eventos.
 
-Las imágenes de MyAnimeList están en `MT.malImages` (al final de `characters.js`). Cada entrada acepta además un campo opcional `img:"assets/img/archivo.jpg"` para usar una imagen propia en lugar de la ilustración generada.
+Las imágenes de MyAnimeList están en `MT.malImages` (al final de `characters.js`); las de lugares y continentes, en el campo `img` de `world.js`; el mapa, en `MAP` dentro de `art.js`. Cada entrada acepta además un campo opcional `img:"assets/img/archivo.jpg"` para usar una imagen propia en lugar de la ilustración generada.
 Los textos de interfaz están en `js/i18n.js`.
 
 ## Aviso
