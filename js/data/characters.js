@@ -480,7 +480,55 @@ MT.characters = [
    tier:"D", pw:14, role:{es:"Hijo",en:"Son"},
    bio:{es:"Hijo de Rudeus y Sylphie, de cabello blanco como su madre. Su nombre honra a un antiguo héroe, y su historia continúa más allá de la de su padre.",
         en:"Son of Rudeus and Sylphie, white-haired like his mother. His name honors an ancient hero, and his story continues beyond his father's."},
-   rel:[["rudeus",{es:"Padre",en:"Father"}],["sylphiette",{es:"Madre",en:"Mother"}],["lucie",{es:"Hermana",en:"Sister"}],["ars_g",{es:"Hermano",en:"Brother"}]], sp:1 }
+   rel:[["rudeus",{es:"Padre",en:"Father"}],["sylphiette",{es:"Madre",en:"Mother"}],["lucie",{es:"Hermana",en:"Sister"}],["ars_g",{es:"Hermano",en:"Brother"}]], sp:1 },
+
+ { id:"claire", n:"Claire Latreia", alias:{es:"Condesa Latreia",en:"Countess Latreia"},
+   race:"human", sex:"f", from:"millishion", nation:"milis", group:[],
+   look:{hair:"#c8c0b0",skin:"#f1d2b4",eyes:"#4a5a7a",style:"bun",extras:[],weapon:"none",aura:"#3a6fb0"},
+   tier:"D", pw:4, role:{es:"Noble de Milis",en:"Milis noble"},
+   bio:{es:"Madre de Zenith y matriarca de la casa Latreia en Millishion. Estricta y devota, choca con Rudeus por el cuidado de su hija, aunque con el tiempo muestra un cariño sincero por la familia Greyrat.",
+        en:"Zenith's mother and matriarch of House Latreia in Millishion. Strict and devout, she clashes with Rudeus over her daughter's care, though over time she shows sincere affection for the Greyrat family."},
+   rel:[["zenith",{es:"Hija",en:"Daughter"}],["therese",{es:"Hija",en:"Daughter"}],["rudeus",{es:"Nieto",en:"Grandson"}]] },
+
+ { id:"therese", n:"Therese Latreia", alias:{es:"Capitana de la Guardia del Templo",en:"Temple Guard Captain"},
+   race:"human", sex:"f", from:"millishion", nation:"milis", group:[],
+   look:{hair:"#d8b26a",skin:"#f1d2b4",eyes:"#4a6a8a",style:"pony",extras:[],weapon:"sword",aura:"#3a6fb0"},
+   tier:"C", pw:30, role:{es:"Caballero de Milis",en:"Milis knight"},
+   bio:{es:"Hermana menor de Zenith y capitana de una guardia de los Caballeros del Templo de Milis. Cariñosa con sus sobrinos, ayuda a Rudeus cuando la familia vuelve a Millishion.",
+        en:"Zenith's younger sister and captain of a Milis Temple Knights guard. Affectionate with her nephews and nieces, she helps Rudeus when the family returns to Millishion."},
+   rel:[["zenith",{es:"Hermana",en:"Sister"}],["claire",{es:"Madre",en:"Mother"}],["rudeus",{es:"Sobrino",en:"Nephew"}]] },
+
+ { id:"luicelia", n:"Luicelia Superdia", alias:{es:"Hija de Ruijerd y Norn",en:"Daughter of Ruijerd and Norn"},
+   race:"superd", sex:"f", from:"sharia", nation:"ranoa", group:[],
+   look:{hair:"#3e8a4a",skin:"#efcfae",eyes:"#a0302a",style:"long",extras:["gem"],weapon:"spear",aura:"#2e9a4a"},
+   tier:"D", pw:12, role:{es:"Hija",en:"Daughter"},
+   bio:{es:"Hija de Ruijerd y Norn, con el cabello verde y la joya en la frente de los Superd. Representa la reconciliación de su pueblo con el resto del mundo.",
+        en:"Daughter of Ruijerd and Norn, with the green hair and forehead jewel of the Superd. She embodies her people's reconciliation with the rest of the world."},
+   rel:[["ruijerd",{es:"Padre",en:"Father"}],["norn",{es:"Madre",en:"Mother"}]], sp:1 },
+
+ { id:"clive", n:"Clive Grimoire", alias:{es:"Hijo de Cliff y Elinalise",en:"Son of Cliff and Elinalise"},
+   race:"elf", sex:"m", from:"sharia", nation:"milis", group:[],
+   look:{hair:"#c8a050",skin:"#f1d2b4",eyes:"#4a7a4a",style:"short",extras:["elf"],weapon:"staff",aura:"#3a6fb0"},
+   tier:"D", pw:14, role:{es:"Hijo",en:"Son"},
+   bio:{es:"Hijo de Cliff y Elinalise, con sangre humana, élfica y hobbit. Crece cerca de los Greyrat y se casa con Lucie, la hija mayor de Rudeus.",
+        en:"Son of Cliff and Elinalise, with human, elven and hobbit blood. He grows up close to the Greyrats and marries Lucie, Rudeus's eldest daughter."},
+   rel:[["cliff",{es:"Padre",en:"Father"}],["elinalise",{es:"Madre",en:"Mother"}],["lucie",{es:"Esposa",en:"Wife"}]], sp:1 },
+
+ { id:"lily", n:"Lily Greyrat", alias:{es:"Hija de Rudeus y Roxy",en:"Daughter of Rudeus and Roxy"},
+   race:"migurd", sex:"f", from:"sharia", nation:"ranoa", group:["greyrat"],
+   look:{hair:"#3e6fd0",skin:"#f2dcc8",eyes:"#3e6fd0",style:"twin",extras:[],weapon:"none",aura:"#3d8fe0"},
+   tier:"D", pw:6, role:{es:"Hija",en:"Daughter"},
+   bio:{es:"Segunda hija de Rudeus y Roxy y hermana menor de Lara, con el cabello azul de los Migurd.",
+        en:"Second daughter of Rudeus and Roxy and Lara's younger sister, with the blue hair of the Migurd."},
+   rel:[["rudeus",{es:"Padre",en:"Father"}],["roxy",{es:"Madre",en:"Mother"}],["lara",{es:"Hermana",en:"Sister"}]], sp:1 },
+
+ { id:"christina", n:"Christina Greyrat", alias:{es:"Hija de Rudeus y Sylphie",en:"Daughter of Rudeus and Sylphie"},
+   race:"human", sex:"f", from:"sharia", nation:"ranoa", group:["greyrat"],
+   look:{hair:"#b8322a",skin:"#efcfae",eyes:"#5a8a4a",style:"long",extras:[],weapon:"none",aura:"#6ab86a"},
+   tier:"D", pw:6, role:{es:"Hija",en:"Daughter"},
+   bio:{es:"Hija menor de Rudeus y Sylphie. Ya adulta, se casa con el príncipe Edward de la familia real de Asura.",
+        en:"Youngest daughter of Rudeus and Sylphie. As an adult she marries Prince Edward of Asura's royal family."},
+   rel:[["rudeus",{es:"Padre",en:"Father"}],["sylphiette",{es:"Madre",en:"Mother"}],["lucie",{es:"Hermana",en:"Sister"}],["ariel",{es:"Suegra",en:"Mother-in-law"}]], sp:1 }
 ];
 
 MT.groups = {
@@ -540,3 +588,14 @@ MT.fandomImages = {
   sieghart:"9/98/RDT_20220909_223932482700614289498387.jpg/revision/latest/scale-to-width-down/600?cb=20220910024334"
 };
 MT.characters.forEach(c => { const f = MT.fandomImages[c.id]; if (f && !c.img) c.img = "https://static.wikia.nocookie.net/mushokutensei/images/" + f; });
+
+/* Imágenes de la wiki de Mushoku Tensei (Fandom) para personajes sin imagen en MyAnimeList. */
+MT.wikiImages = {
+  claire:"https://static.wikia.nocookie.net/mushokutensei/images/6/63/Claire_Latreia_Main.jpg/revision/latest/scale-to-width-down/600?cb=20190722101701",
+  therese:"https://static.wikia.nocookie.net/mushokutensei/images/9/92/Therese_Latreia_Anime.png/revision/latest/scale-to-width-down/600?cb=20230923205527",
+  luicelia:"https://static.wikia.nocookie.net/mushokutensei/images/3/32/Luicelia-Superdia-LN-EE-V3.jpg/revision/latest/scale-to-width-down/600?cb=20250523064211",
+  clive:"https://static.wikia.nocookie.net/mushokutensei/images/d/d0/Clive.png/revision/latest/scale-to-width-down/600?cb=20261105125830",
+  lily:"https://static.wikia.nocookie.net/mushokutensei/images/f/f7/RDT_20220909_2214482021897641087427011.jpg/revision/latest/scale-to-width-down/600?cb=20220910021848",
+  christina:"https://static.wikia.nocookie.net/mushokutensei/images/4/42/Christina_Greyrat_Adult.png/revision/latest/scale-to-width-down/600?cb=20261105131324"
+};
+MT.characters.forEach(c => { if (!c.img && MT.wikiImages[c.id]) c.img = MT.wikiImages[c.id]; });

@@ -13,7 +13,7 @@ MT.ui = {
     heroLead:"Un grimorio ilustrado para recorrer continentes, linajes, guerras y dioses del universo de Mushoku Tensei.",
     ctaMap:"Abrir el mapa", ctaChars:"Conocer personajes",
     ftTitle:"Árbol genealógico", ftLead:"Las casas Greyrat y las familias con las que se unieron. Pasa el cursor sobre alguien (o tócalo) para resaltar a sus padres, parejas e hijos; pulsa un retrato para abrir su ficha.",
-    ftHouses:"Casas", ftRaces:"Sangre", ftAll:"Todas", ftUnion:"Unión", ftUnknown:"Mencionado / desconocido", ftFit:"Ajustar", inTree:"Ver en el árbol genealógico",
+    ftHouses:"Casas", ftRaces:"Sangre", ftAll:"Todas", ftUnion:"Unión", ftUnknown:"Mencionado / desconocido", ftFit:"Ajustar", ftHint:"Pasa el cursor o toca a alguien para ver a su familia directa · pulsa un retrato para abrir su ficha · arrastra para moverte · Ctrl + rueda: zoom.", inTree:"Ver en el árbol genealógico",
     ftNote:"Basado en el árbol genealógico de la familia Greyrat elaborado por fans a partir de las novelas. Las últimas generaciones (hijos y nietos de Rudeus) aparecen en epílogos y obras complementarias; Ctrl + rueda para hacer zoom.",
     portalsTitle:"Elige tu camino", featured:"Figuras destacadas",
     portals:{
@@ -71,7 +71,7 @@ MT.ui = {
     heroLead:"An illustrated grimoire to wander the continents, bloodlines, wars and gods of the Mushoku Tensei universe.",
     ctaMap:"Open the map", ctaChars:"Meet the characters",
     ftTitle:"Family tree", ftLead:"The Greyrat houses and the families they joined. Hover (or tap) someone to highlight their parents, partners and children; click a portrait to open their entry.",
-    ftHouses:"Houses", ftRaces:"Blood", ftAll:"All", ftUnion:"Union", ftUnknown:"Mentioned / unknown", ftFit:"Fit", inTree:"See in the family tree",
+    ftHouses:"Houses", ftRaces:"Blood", ftAll:"All", ftUnion:"Union", ftUnknown:"Mentioned / unknown", ftFit:"Fit", ftHint:"Hover or tap someone to see their close family · click a portrait to open their entry · drag to move · Ctrl + wheel: zoom.", inTree:"See in the family tree",
     ftNote:"Based on the fan-made Greyrat family tree compiled from the novels. The last generations (Rudeus's children and grandchildren) appear in epilogues and side stories; Ctrl + wheel to zoom.",
     portalsTitle:"Choose your path", featured:"Featured figures",
     portals:{

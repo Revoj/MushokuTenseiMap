@@ -6,7 +6,7 @@ Atlas fan **no oficial**, bilingüe (ES/EN), del universo de *Mushoku Tensei*: m
 
 ## Características
 - 🗺️ **Mapa oficial** de las novelas ligeras (traducción fan de Fajeri, enlazado desde la wiki de Fandom) con marcadores interactivos, zoom, arrastre, filtros por continente y fichas de cada lugar.
-- 🧙 **59 personajes** con retrato ilustrado, ficha, rangos, relaciones y eventos en los que aparecen.
+- 🧙 **65 personajes** con retrato ilustrado, ficha, rangos, relaciones y eventos en los que aparecen.
 - 🌳 **Árbol genealógico** interactivo: casas Greyrat (Notos, Boreas), Latreia, Grimoire, Anemoi Asura, Migurdia y Superdia, con resaltado de padres, parejas e hijos y filtro por casa.
 - 📜 **Cronología** por eras y **eventos** con formato qué/cuándo/dónde/quiénes.
 - ⚔️ **Los Siete Grandes Poderes** y tabla de niveles de poder.

@@ -163,3 +163,29 @@ MT.events = [
     d:{es:"Rudeus vive una vida plena rodeado de su familia. Su obra prepara el terreno para la guerra final contra Hitogami, que pasará a sus descendientes y a Orsted.",
        en:"Rudeus lives a full life surrounded by his family. His work lays the groundwork for the final war against Hitogami, which will pass to his descendants and to Orsted."}, sp:1}
 ];
+
+/* Imágenes de los eventos (wiki de Mushoku Tensei en Fandom). Los eventos sin imagen propia usan la del lugar donde ocurren. */
+MT.eventImages = {
+  "six-faces":"https://static.wikia.nocookie.net/mushokutensei/images/f/fc/MT-AN-S3-E13-PNG-07.png/revision/latest/scale-to-width-down/960?cb=20260922080827",
+  "dragon-gods":"https://static.wikia.nocookie.net/mushokutensei/images/4/46/First-Dragon-God-Mural-AN-S3-EP08.png/revision/latest/scale-to-width-down/960?cb=20260818073902",
+  "seven-powers":"https://static.wikia.nocookie.net/mushokutensei/images/a/a4/Almanfi-Seven-Great-Powers-Monument-MT-AN-S3-E08-GIF-01.gif/revision/latest?cb=20261010083741",
+  "laplace-war":"https://static.wikia.nocookie.net/mushokutensei/images/7/72/Mushoku_Tensei_Laplace.jpg/revision/latest/scale-to-width-down/960?cb=20180117190211",
+  "rudeus-born":"https://static.wikia.nocookie.net/mushokutensei/images/a/a1/Episode_1.png/revision/latest/scale-to-width-down/960?cb=20210111065944",
+  "roxy-arrives":"https://static.wikia.nocookie.net/mushokutensei/images/5/54/Episode_2.png/revision/latest/scale-to-width-down/960?cb=20210118062111",
+  "sylphie-meet":"https://static.wikia.nocookie.net/mushokutensei/images/4/4a/Episode_3.png/revision/latest/scale-to-width-down/960?cb=20210125052520",
+  "roa-tutor":"https://static.wikia.nocookie.net/mushokutensei/images/a/ae/Episode_5.png/revision/latest/scale-to-width-down/960?cb=20210208065905",
+  "displacement":"https://static.wikia.nocookie.net/mushokutensei/images/3/3e/Episode_8.png/revision/latest/scale-to-width-down/960?cb=20210302090101",
+  "hitogami-first":"https://static.wikia.nocookie.net/mushokutensei/images/3/30/Hitogami_Anime.png/revision/latest/scale-to-width-down/960?cb=20210311231458",
+  "dead-end":"https://static.wikia.nocookie.net/mushokutensei/images/7/77/DeadEnd.jpg/revision/latest/scale-to-width-down/960?cb=20200715094831",
+  "kishirika-eye":"https://static.wikia.nocookie.net/mushokutensei/images/b/bd/Episode_12.png/revision/latest/scale-to-width-down/960?cb=20211005163211",
+  "milis-reunion":"https://static.wikia.nocookie.net/mushokutensei/images/8/8d/Episode_17.png/revision/latest/scale-to-width-down/960?cb=20211103154941",
+  "orsted-first":"https://static.wikia.nocookie.net/mushokutensei/images/1/1e/Episode_21.png/revision/latest/scale-to-width-down/960?cb=20211201121439",
+  "university":"https://static.wikia.nocookie.net/mushokutensei/images/f/f7/MT-AN-S2-E05-GIF-01.gif/revision/latest?cb=20230806173210",
+  "marriage-sylphie":"https://static.wikia.nocookie.net/mushokutensei/images/f/f8/MT-AN-S2-E14-GIF-01.gif/revision/latest?cb=20240414182249",
+  "begaritt":"https://static.wikia.nocookie.net/mushokutensei/images/2/2b/MT-AN-S2-E19-GIF-01.gif/revision/latest?cb=20240526184109",
+  "hydra":"https://static.wikia.nocookie.net/mushokutensei/images/3/3e/S2E22PV-Manatite-Hydra.png/revision/latest/scale-to-width-down/960?cb=20240614122813",
+  "roxy-marriage":"https://static.wikia.nocookie.net/mushokutensei/images/0/0f/MT-AN-S2-E24-PNG-01.png/revision/latest/scale-to-width-down/960?cb=20240630185051",
+  "orsted-pact":"https://static.wikia.nocookie.net/mushokutensei/images/e/ec/Orsted_Anime.png/revision/latest/scale-to-width-down/960?cb=20210302154609",
+  "asura-coup":"https://static.wikia.nocookie.net/mushokutensei/images/2/23/MT-AN-S1-E14-PNG-16.png/revision/latest/scale-to-width-down/960?cb=20220719000840"
+};
+MT.events.forEach(e => { if (!e.img && MT.eventImages[e.id]) e.img = MT.eventImages[e.id]; });

@@ -23,6 +23,7 @@
     ? `<${tag} class="spoiler ${cls}" data-sp="${esc(U().spoilerTag)}"><div class="sp-c">${html}</div></${tag}>` : html;
   const mini = c => `<span class="mini">${Art.portrait(c)}</span>`;
   const rankName = i => L(MT.ranks[i]);
+  const evArt = (e, ratio) => { const art = Art.eventArt(e, P[e.loc]?.type, ratio), img = e.img || P[e.loc]?.img; return img ? Art.photo(img, art) : art; };
   const eventsOf = cid => MT.events.filter(e => e.who.includes(cid));
 
   /* ---------- Navegación ---------- */
@@ -220,7 +221,7 @@
     const body = `<nav class="era-nav" aria-label="Eras">${MT.eras.map(e => `<a class="chip" href="#era-${e.id}" data-era="${e.id}"><span class="dot" style="background:${e.col}"></span>${L(e.n)}</a>`).join('')}</nav>
       <div class="timeline">${MT.eras.map(er => `<div class="era" id="era-${er.id}"><div class="era-banner parch" style="box-shadow:inset 0 0 0 2px ${er.col},0 10px 30px -10px #000"><div class="when">${L(er.when)}</div><h2>${L(er.n)}</h2><p>${L(er.d)}</p></div></div>
         <div class="tl-group">${evs.filter(e => e.era === er.id).map(e => `<div class="tl-item"><span class="node">${Art.icon(e.type)}</span>
-          ${spWrap(e.sp, `<a class="tl-card parch" href="#/event/${e.id}"><div class="ta">${Art.eventArt(e, P[e.loc]?.type)}</div><div class="tb"><div class="when">${L(e.when)} · ${u.types[e.type]}</div><h3>${L(e.t)}</h3><p>${L(e.d).split('. ')[0]}.</p></div></a>`)}
+          ${spWrap(e.sp, `<a class="tl-card parch" href="#/event/${e.id}"><div class="ta">${evArt(e)}</div><div class="tb"><div class="when">${L(e.when)} · ${u.types[e.type]}</div><h3>${L(e.t)}</h3><p>${L(e.d).split('. ')[0]}.</p></div></a>`)}
         </div>`).join('')}</div>`).join('')}</div>`;
     return page(u.nav.timeline, u.tlTitle, u.tlLead, body);
   }
@@ -232,7 +233,7 @@
   function evCard(e) {
     const u = U();
     const who = e.who.filter(w => C[w]);
-    return spWrap(e.sp, `<article class="ev parch"><a class="ea" href="#/event/${e.id}" aria-label="${esc(L(e.t))}">${Art.eventArt(e, P[e.loc]?.type, '16/9')}</a>
+    return spWrap(e.sp, `<article class="ev parch"><a class="ea" href="#/event/${e.id}" aria-label="${esc(L(e.t))}">${evArt(e, '16/9')}</a>
       <div class="eb"><div class="tags"><span class="tag">${u.types[e.type]}</span><span class="tag">${L(ER[e.era].n)}</span></div>
       <h3><a href="#/event/${e.id}" style="color:inherit">${L(e.t)}</a></h3><p style="margin:0">${L(e.d)}</p>
       <dl class="w4"><div><dt>${u.when}</dt><dd>${L(e.when)}</dd></div><div><dt>${u.where}</dt><dd>${e.loc ? `<a href="${placeHref(e.loc)}">${placeName(e.loc)}</a>` : '—'}</dd></div>
@@ -254,7 +255,7 @@
     const u = U(), who = e.who.filter(w => C[w]);
     const sorted = [...MT.events].sort((a, b) => a.yr - b.yr), i = sorted.indexOf(e), prev = sorted[i - 1], next = sorted[i + 1];
     const content = `<div class="crumbs"><a href="#/">${u.nav.home}</a>›<a href="#/timeline">${u.nav.timeline}</a>›<span>${L(e.t)}</span></div>
-      <div class="frame" style="overflow:hidden;aspect-ratio:21/8">${Art.eventArt(e, P[e.loc]?.type)}</div>
+      <div class="frame" style="overflow:hidden;aspect-ratio:21/8">${evArt(e)}</div>
       <div style="max-width:900px;margin:1.4rem auto 0"><div class="tags"><span class="tag">${u.types[e.type]}</span><span class="tag">${L(ER[e.era].n)}</span></div>
       <h1 style="font:700 clamp(2rem,4vw,3rem)/1.05 var(--f-title);color:var(--gold-2);margin:.5rem 0 1rem">${L(e.t)}</h1>
       <div class="parch sheet"><dl class="w4"><div><dt>${u.what}</dt><dd>${u.types[e.type]}</dd></div><div><dt>${u.when}</dt><dd>${L(e.when)}</dd></div>
@@ -336,16 +337,16 @@
   const viewNotFound = () => `<section class="page"><div class="empty"><div style="max-width:260px;margin:0 auto">${Art.emblem('circle', '#6fe0d2', 9)}</div><p>${U().notFound}</p><a class="btn" href="#/">${U().nav.home}</a></div></section>`;
 
   /* --- Árbol genealógico --- */
-  let ftZoom = null;
-  function viewFamily(params) {
+  let ftZoom = null, ftHouse = null;
+  const HEART = 'M0 7C-8 1-12-3-12-7a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-4 8-12 14z';
+  function viewFamily() {
     const u = U(), F = MT.family, H = F.houses, RR = F.races, R = 38;
     const pos = Object.fromEntries(F.people.map(p => [p.id, p]));
     const rad = p => p.big ? 48 : R;
     const nm = p => p.c && C[p.c] ? C[p.c].n : L(p.n);
     const silhouette = col => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${Art.light(col, .55)}"/><circle cx="50" cy="40" r="18" fill="${Art.mix(col, '#ffffff', .25)}"/><path d="M16 100c2-22 16-34 34-34s32 12 34 34z" fill="${Art.mix(col, '#ffffff', .25)}"/></svg>`;
     const raceDot = r => { const n = r.length; return `conic-gradient(${r.map((k, i) => `${RR[k].col} ${i / n * 100}% ${(i + 1) / n * 100}%`).join(',')})`; };
-    // líneas
-    let lines = '';
+    let lines = '', hearts = '';
     F.unions.forEach((un, i) => {
       const A = pos[un.a], B = pos[un.b]; if (!A || !B) return;
       const mx = (A.x + B.x) / 2, my = (A.y + B.y) / 2;
@@ -360,76 +361,89 @@
           kids.forEach(k => d += `M${k.x} ${by}V${top(k)}`);
         } else kids.forEach(k => d += `M${mx} ${my}H${k.x}V${top(k)}`);
       }
-      const sp = un.sp ? ' sp-line' : '';
-      lines += `<g class="fu${sp}" data-u="${i}"><path class="couple" d="M${A.x} ${A.y}L${B.x} ${B.y}"/>${d ? `<path class="kids" d="${d}"/>` : ''}
-        <path class="heart" transform="translate(${mx} ${my - 2}) scale(1.1)" d="M0 7C-8 1-12-3-12-7a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-4 8-12 14z"/></g>`;
+      lines += `<g class="fu" data-u="${i}"><path class="couple" d="M${A.x} ${A.y}L${B.x} ${B.y}"/>${d ? `<path class="kids" d="${d}"/>` : ''}</g>`;
+      hearts += `<path class="heart fu${un.sp ? ' sp-line' : ''}" data-u="${i}" transform="translate(${mx} ${my - 1}) scale(1.15)" d="${HEART}"/>`;
     });
     const nodes = F.people.map(p => {
       const ch = p.c && C[p.c], col = H[p.h].col;
-      const av = ch ? Art.portrait(ch) : p.mal ? `<img src="https://cdn.myanimelist.net${p.mal}" alt="" loading="lazy">` : silhouette(col);
+      const av = ch ? Art.portrait(ch) : (p.img || p.mal) ? `<img src="${p.img || 'https://cdn.myanimelist.net' + p.mal}" alt="" loading="lazy">` : silhouette(col);
       const inner = `<${ch ? `a href="#/character/${ch.id}"` : 'div'} class="fnode${p.unk ? ' unk' : ''}${p.multi ? ' multi' : ''}${p.big ? ' big' : ''}" data-id="${p.id}" tabindex="0" style="--hc:${col}">
         <span class="fav">${av}${p.unk && !p.multi ? '<i>?</i>' : ''}</span><span class="frace" style="background:${raceDot(p.r)}" title="${p.r.map(k => L(RR[k].n)).join(' · ')}"></span>
         <span class="fname">${esc(nm(p))}</span></${ch ? 'a' : 'div'}>`;
-      return `<div class="fpos" style="left:${p.x}px;top:${p.y}px">${spWrap(p.sp || (ch && ch.sp), inner)}</div>`;
+      return `<div class="fpos${p.big ? ' big' : ''}" style="left:${p.x}px;top:${p.y}px">${spWrap(p.sp || (ch && ch.sp), inner)}</div>`;
     }).join('');
-    const banners = Object.entries(H).filter(([, h]) => h.banner).map(([k, h]) => `<div class="ft-banner" style="left:${h.banner[0]}px;top:${h.banner[1]}px;--hc:${h.col}">${L(h.n)}</div>`).join('');
-    const legend = `<div class="ft-legend parch">
-      <div><b>${u.ftHouses}</b><div class="ft-chips"><button class="chip on" data-h="">${u.ftAll}</button>${Object.entries(H).map(([k, h]) => `<button class="chip" data-h="${k}"><i style="background:${h.col}"></i>${L(h.n)}</button>`).join('')}</div></div>
-      <div><b>${u.ftRaces}</b><div class="ft-keys">${Object.values(RR).map(r => `<span><i style="background:${r.col}"></i>${L(r.n)}</span>`).join('')}
-        <span><svg viewBox="-13 -10 26 26" width="16" height="16"><path fill="#e2287a" d="M0 7C-8 1-12-3-12-7a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 4-4 8-12 14z"/></svg>${u.ftUnion}</span>
-        <span><i class="dash"></i>${u.ftUnknown}</span></div></div></div>`;
-    const body = `${legend}
-      <div class="ft-wrap"><div class="ft-tools"><button id="ftIn" aria-label="Zoom +">+</button><button id="ftOut" aria-label="Zoom −">−</button><button id="ftFit">${u.ftFit}</button></div>
-      <div class="ft-view parch" id="ftView"><div class="ft-sizer" id="ftSizer"><div class="ft-canvas" id="ftCanvas" style="width:${F.w}px;height:${F.h}px">
-        ${banners}<svg class="ft-lines" viewBox="0 0 ${F.w} ${F.h}" width="${F.w}" height="${F.h}">${lines}</svg>${nodes}
-      </div></div></div></div>
-      <p class="note">${u.ftNote}</p>`;
-    return page(u.nav.family, u.ftTitle, u.ftLead, body);
+    const banners = Object.values(H).filter(h => h.banner).map(h => `<div class="ft-banner" style="left:${h.banner[0]}px;top:${h.banner[1]}px;--hc:${h.col}">${L(h.n)}</div>`).join('');
+    const svgL = (cls, inner) => `<svg class="${cls}" viewBox="0 0 ${F.w} ${F.h}" width="${F.w}" height="${F.h}">${inner}</svg>`;
+    return `<section class="ft-page"><div class="ft-shell" id="ftShell">
+      <div class="ft-bar">
+        <h1 class="ft-title">${u.ftTitle}</h1>
+        <div class="ft-chips" role="group" aria-label="${u.ftHouses}">${Object.entries(H).map(([k, h]) => `<button class="chip ${ftHouse === k ? 'on' : ''}" data-h="${k}" aria-pressed="${ftHouse === k}"><i style="background:${h.col}"></i>${L(h.n)}</button>`).join('')}</div>
+        <div class="ft-tools"><button id="ftOut" aria-label="Zoom −">−</button><button id="ftIn" aria-label="Zoom +">+</button><button id="ftFit">${u.ftFit}</button></div>
+      </div>
+      <div class="ft-wrap">
+        <div class="ft-view parch" id="ftView"><div class="ft-sizer" id="ftSizer"><div class="ft-canvas" id="ftCanvas" style="width:${F.w}px;height:${F.h}px">
+          ${banners}${svgL('ft-lines', lines)}${nodes}${svgL('ft-hearts', hearts)}
+        </div></div></div>
+      </div>
+      <div class="ft-keys"><b>${u.ftRaces}</b>${Object.values(RR).map(r => `<span><i style="background:${r.col}"></i>${L(r.n)}</span>`).join('')}
+          <span><svg viewBox="-13 -10 26 26" width="14" height="14"><path fill="#e2287a" d="${HEART}"/></svg>${u.ftUnion}</span><span><i class="dash"></i>${u.ftUnknown}</span>
+        <small>${u.ftHint}</small></div>
+      </div></section>`;
   }
   function bindFamily(params) {
-    const F = MT.family, view = $('#ftView'), sizer = $('#ftSizer'), canvas = $('#ftCanvas');
+    const F = MT.family, shell = $('#ftShell'), view = $('#ftView'), sizer = $('#ftSizer'), canvas = $('#ftCanvas');
     if (!view) return;
-    const fit = () => Math.max(.42, Math.min(1, (view.clientWidth - 8) / F.w));
-    const set = z => { ftZoom = Math.max(.3, Math.min(1.6, z)); canvas.style.transform = `scale(${ftZoom})`; sizer.style.width = F.w * ftZoom + 'px'; sizer.style.height = F.h * ftZoom + 'px'; };
+    // el módulo ocupa exactamente la pantalla disponible
+    const size = () => { const top = shell.getBoundingClientRect().top + window.scrollY; shell.style.height = Math.max(420, window.innerHeight - top - 10) + 'px'; };
+    size(); window.onresize = () => { if ($('#ftShell')) size(); };
+    const fit = () => { const z = Math.min((view.clientWidth - 16) / F.w, (view.clientHeight - 16) / F.h); return Math.max(view.clientWidth < 700 ? .34 : .3, Math.min(1, z)); };
+    const center = () => { view.scrollLeft = (sizer.offsetWidth - view.clientWidth) / 2; view.scrollTop = 0; };
+    const set = z => { ftZoom = Math.max(.25, Math.min(1.6, z)); canvas.style.transform = `scale(${ftZoom})`; sizer.style.width = F.w * ftZoom + 'px'; sizer.style.height = F.h * ftZoom + 'px';
+      sizer.style.marginLeft = Math.max(0, (view.clientWidth - F.w * ftZoom) / 2) + 'px'; };
     const zoomAt = (z, cx = view.clientWidth / 2, cy = view.clientHeight / 2) => {
-      const ox = (view.scrollLeft + cx) / ftZoom, oy = (view.scrollTop + cy) / ftZoom; set(z);
-      view.scrollLeft = ox * ftZoom - cx; view.scrollTop = oy * ftZoom - cy; };
-    set(ftZoom ?? fit());
-    $('#ftIn').onclick = () => zoomAt(ftZoom * 1.25); $('#ftOut').onclick = () => zoomAt(ftZoom / 1.25); $('#ftFit').onclick = () => set(fit());
+      const ml = parseFloat(sizer.style.marginLeft) || 0, ox = (view.scrollLeft + cx - ml) / ftZoom, oy = (view.scrollTop + cy) / ftZoom; set(z);
+      view.scrollLeft = ox * ftZoom - cx + (parseFloat(sizer.style.marginLeft) || 0); view.scrollTop = oy * ftZoom - cy; };
+    set(ftZoom ?? fit()); center();
+    $('#ftIn').onclick = () => zoomAt(ftZoom * 1.25); $('#ftOut').onclick = () => zoomAt(ftZoom / 1.25); $('#ftFit').onclick = () => { set(fit()); center(); };
     view.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = view.getBoundingClientRect(); zoomAt(ftZoom * (e.deltaY < 0 ? 1.12 : 1 / 1.12), e.clientX - r.left, e.clientY - r.top); }, { passive: false });
-    // arrastrar para desplazarse
+    // arrastrar para desplazarse (ratón)
     let drag = null, moved = false;
-    view.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; moved = false; });
-    window.addEventListener('pointermove', e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) { moved = true; view.classList.add('drag'); } view.scrollLeft = drag.l - dx; view.scrollTop = drag.t - dy; });
-    window.addEventListener('pointerup', () => { drag = null; view.classList.remove('drag'); });
+    view.onpointerdown = e => { if (e.pointerType !== 'mouse' || e.button !== 0) return; drag = { x: e.clientX, y: e.clientY, l: view.scrollLeft, t: view.scrollTop }; moved = false; };
+    view.onpointermove = e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 5) { moved = true; view.classList.add('drag'); } if (moved) { view.scrollLeft = drag.l - dx; view.scrollTop = drag.t - dy; } };
+    view.onpointerup = view.onpointerleave = () => { drag = null; view.classList.remove('drag'); };
     view.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
-    // resaltar parientes
+    // parientes directos
     const rel = id => { const ids = new Set([id]), us = new Set();
       F.unions.forEach((u, i) => { if (u.a === id || u.b === id || u.kids.includes(id)) { us.add(i); ids.add(u.a); ids.add(u.b); if (u.a === id || u.b === id) u.kids.forEach(k => ids.add(k)); } });
+      return { ids, us }; };
+    // casa: miembros + toda su descendencia + las uniones que la forman
+    const house = h => { const ids = new Set(F.people.filter(p => p.h === h).map(p => p.id)), us = new Set();
+      let grew = true; while (grew) { grew = false; F.unions.forEach((u, i) => { if (ids.has(u.a) || ids.has(u.b)) { us.add(i); u.kids.forEach(k => { if (!ids.has(k)) { ids.add(k); grew = true; } }); } }); }
       return { ids, us }; };
     const clear = () => { canvas.classList.remove('focus'); $$('.hl', canvas).forEach(x => x.classList.remove('hl')); };
     const focus = ({ ids, us }) => { clear(); canvas.classList.add('focus');
       $$('.fnode', canvas).forEach(n => ids.has(n.dataset.id) && n.closest('.fpos').classList.add('hl'));
       $$('.fu', canvas).forEach(g => us.has(+g.dataset.u) && g.classList.add('hl')); };
+    const rest = () => ftHouse ? focus(house(ftHouse)) : clear();
     let pinned = null;
     $$('.fnode', canvas).forEach(n => {
       n.addEventListener('mouseenter', () => !pinned && focus(rel(n.dataset.id)));
-      n.addEventListener('mouseleave', () => !pinned && clear());
+      n.addEventListener('mouseleave', () => !pinned && rest());
       n.addEventListener('focus', () => focus(rel(n.dataset.id)));
-      n.addEventListener('blur', () => !pinned && clear());
+      n.addEventListener('blur', () => !pinned && rest());
     });
-    $$('.ft-chips .chip').forEach(b => b.onclick = () => {
-      $$('.ft-chips .chip').forEach(x => x.classList.toggle('on', x === b));
-      const h = b.dataset.h; pinned = h || null;
-      if (!h) return clear();
-      const ids = new Set(F.people.filter(p => p.h === h).map(p => p.id)), us = new Set();
-      F.unions.forEach((u, i) => { if (ids.has(u.a) || ids.has(u.b)) us.add(i); });
-      focus({ ids, us });
+    const chips = $$('.ft-chips .chip');
+    chips.forEach(b => b.onclick = () => {
+      ftHouse = ftHouse === b.dataset.h ? null : b.dataset.h; pinned = null;   // segundo clic: deselecciona
+      chips.forEach(x => { const on = x.dataset.h === ftHouse; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+      rest();
     });
-    view.addEventListener('click', e => { if (e.target.closest('.fnode')) return; pinned = null; clear(); $$('.ft-chips .chip').forEach(x => x.classList.toggle('on', !x.dataset.h)); });
+    view.addEventListener('click', e => { if (e.target.closest('.fnode') || !pinned) return; pinned = null; rest(); });
+    rest();
     // ?f=id → centrar y resaltar
     const f = params.get && params.get('f'), p = f && F.people.find(x => x.id === f || x.c === f);
-    if (p) { pinned = p.id; focus(rel(p.id)); view.scrollLeft = p.x * ftZoom - view.clientWidth / 2; view.scrollTop = p.y * ftZoom - view.clientHeight / 2; }
+    if (p) { pinned = p.id; if (ftZoom < .6) set(.6); focus(rel(p.id)); const ml = parseFloat(sizer.style.marginLeft) || 0;
+      view.scrollLeft = p.x * ftZoom + ml - view.clientWidth / 2; view.scrollTop = p.y * ftZoom - view.clientHeight / 2; }
   }
 
   /* ---------- Router ---------- */
@@ -446,6 +460,7 @@
     const params = new URLSearchParams(qs || '');
     const r = ROUTES[seg] || [viewNotFound];
     if (seg !== 'map') { mapState = { ...mapState, s: 1, x: 0, y: 0 }; }
+    document.body.dataset.route = seg || 'home';
     main.innerHTML = r[0](arg || params);
     if (r[1]) r[1](params);
     bindSpoilers();
@@ -462,7 +477,7 @@
   const index = () => [
     ...MT.characters.map(c => ({ k: 'char', href: `#/character/${c.id}`, t: c.n, s: L(c.alias), art: Art.portrait(c), sp: c.sp })),
     ...MT.places.map(p => ({ k: 'place', href: `#/place/${p.id}`, t: L(p.n), s: U().places[p.type], art: Art.placeArt(p), sp: p.sp })),
-    ...MT.events.map(e => ({ k: 'event', href: `#/event/${e.id}`, t: L(e.t), s: L(e.when), art: Art.eventArt(e, P[e.loc]?.type, '16/9'), sp: e.sp })),
+    ...MT.events.map(e => ({ k: 'event', href: `#/event/${e.id}`, t: L(e.t), s: L(e.when), art: evArt(e, '16/9'), sp: e.sp })),
     ...MT.nations.map(n => ({ k: 'nation', href: `#/nations`, t: L(n.n), s: L(n.gov), art: Art.crest(n), sp: n.sp }))
   ];
   let sel = 0, results = [];
