@@ -178,7 +178,7 @@ MT.characters = [
    rel:[["laplace",{es:"Enemigo",en:"Enemy"}],["nanahoshi",{es:"Protegida",en:"Protégée"}],["ariel",{es:"La pone a prueba",en:"Tests her"}]] },
 
  { id:"kishirika", n:"Kishirika Kishirisu", alias:{es:"Gran Emperatriz Demonio",en:"Great Demon Empress"},
-   race:"demon", sex:"f", from:null, nation:"demonlands", group:["demonlords"],
+   race:"immortal", sex:"f", from:null, nation:"demonlands", group:["demonlords"],
    look:{hair:"#8a4fc8",skin:"#e6c9b5",eyes:"#e0405a",style:"twin",extras:["horns"],weapon:"none",aura:"#6fe0d2"},
    tier:"C", pw:28, role:{es:"Emperatriz demonio",en:"Demon Empress"},
    bio:{es:"Antigua emperatriz de los demonios en tiempos de las Grandes Guerras. Inmortal, risueña y de aspecto infantil, va por el mundo repartiendo ojos demoníacos. Regaló a Rudeus el Ojo de la Previsión.",
@@ -186,7 +186,7 @@ MT.characters = [
    rel:[["badigadi",{es:"Prometido",en:"Fiancé"}],["rudeus",{es:"Le dio un ojo",en:"Gave him an eye"}]] },
 
  { id:"badigadi", n:"Badigadi", alias:{es:"Rey Demonio inmortal",en:"Immortal Demon King"},
-   race:"demon", sex:"m", from:"biegoya", nation:"demonlands", group:["demonlords"],
+   race:"immortal", sex:"m", from:"biegoya", nation:"demonlands", group:["demonlords"],
    look:{hair:"#5a2f7a",skin:"#5b4a6a",eyes:"#e0b040",style:"spiky",extras:["arms"],weapon:"fist",aura:"#9b7be0"},
    tier:"SS", pw:85, role:{es:"Rey demonio",en:"Demon King"},
    bio:{es:"Gigante de seis brazos, inmortal y estruendosamente alegre. Prometido de Kishirika y hermano menor de Atofe. Es casi imposible de matar y adora los buenos desafíos.",
@@ -194,7 +194,7 @@ MT.characters = [
    rel:[["kishirika",{es:"Prometida",en:"Fiancée"}],["atofe",{es:"Hermana",en:"Sister"}]] },
 
  { id:"atofe", n:"Atoferatofe Rybak", alias:{es:"Reina demonio inmortal",en:"Immortal Demon Lady"},
-   race:"demon", sex:"f", from:null, nation:"demonlands", group:["demonlords"],
+   race:"immortal", sex:"f", from:null, nation:"demonlands", group:["demonlords"],
    look:{hair:"#2b2b3f",skin:"#7a8fb0",eyes:"#e0405a",style:"long",extras:["horns","helm"],weapon:"sword",aura:"#9b7be0"},
    tier:"S", pw:76, role:{es:"Señora demonio",en:"Demon Lord"},
    bio:{es:"Inmortal belicosa e impulsiva que gobierna con su Guardia de Atofe. Antepasada del linaje Kalman del estilo Dios del Norte.",
@@ -555,12 +555,60 @@ MT.characters = [
    rel:[["perugius",{es:"Amo",en:"Master"}],["sylvaril",{es:"Compañera",en:"Fellow spirit"}]] },
 
  { id:"sylvaril", n:"Sylvaril", alias:{es:"Secretaria del Chaos Breaker",en:"Secretary of the Chaos Breaker"},
-   race:"spirit", sex:"f", from:"chaosbreaker", nation:"sky", group:[],
+   race:"heaven", sex:"f", from:"chaosbreaker", nation:"sky", group:[],
    look:{hair:"#3a3a4a",skin:"#f2e8dc",eyes:"#5a5a7a",style:"long",extras:["veil"],weapon:"none",aura:"#9b7be0"},
    tier:"B", pw:50, role:{es:"Espíritu familiar",en:"Familiar spirit"},
-   bio:{es:"Espíritu enmascarado que actúa como secretaria y mano derecha de Perugius en el Chaos Breaker. Recibe a los visitantes de la fortaleza y transmite las órdenes de su señor a los demás espíritus.",
-        en:"A masked spirit who acts as Perugius's secretary and right hand aboard the Chaos Breaker. She receives the fortress's visitors and relays her lord's orders to the other spirits."},
-   rel:[["perugius",{es:"Amo",en:"Master"}],["arumanfi",{es:"Compañero",en:"Fellow spirit"}]] }
+   bio:{es:"«Sylvaril del Vacío», una de los doce sirvientes de Perugius y la única que no es un espíritu invocado, sino una mujer de la raza celestial, con alas negras, cabello casi blanco y una máscara de pájaro. Formal y elegante, es leal hasta el extremo a Perugius y la única de sus sirvientes capaz de trazar círculos de teletransporte como él. Según Ruijerd, fue de las últimas en pie junto a Urupen en la batalla contra Laplace. Detesta a Rudeus por trabajar para Orsted.",
+        en:"\"Sylvaril of the Void\", one of Perugius's twelve servants and the only one who is not a summoned spirit but a woman of the Heaven race, with black wings, near-white hair and a bird mask. Formal and elegant, she is utterly loyal to Perugius and the only servant able to draw teleportation circles like him. According to Ruijerd, she was among the last standing beside Urupen in the battle against Laplace. She dislikes Rudeus for working for Orsted."},
+   rel:[["perugius",{es:"Amo",en:"Master"}],["arumanfi",{es:"Compañero",en:"Fellow spirit"}]] },
+
+ { id:"laws", n:"Laws", alias:{es:"Cazador de Buena",en:"Hunter of Buena"},
+   race:"elf", sex:"m", from:"buena", nation:"asura", group:[],
+   look:{hair:"#e8d27a",skin:"#f1d2b4",eyes:"#4a6a3a",style:"short",extras:["elf"],weapon:"none",aura:"#7fd6a0"},
+   tier:"D", pw:18, role:{es:"Cazador",en:"Hunter"},
+   bio:{es:"Medio elfo, hijo de Elinalise y padre de Sylphie. Cazador de la aldea de Buena, ayudaba a menudo a Paul a exterminar monstruos. Le preocupaba muchísimo que su hija sufriera acoso por su pelo verde y agradeció a Rudeus que la defendiera.",
+        en:"A half-elf, son of Elinalise and father of Sylphie. A hunter of Buena Village, he often helped Paul exterminate monsters. He was deeply worried that his daughter was bullied for her green hair and was grateful to Rudeus for defending her."},
+   rel:[["sylphiette",{es:"Hija",en:"Daughter"}],["elinalise",{es:"Madre",en:"Mother"}],["paul",{es:"Compañero de cacería",en:"Hunting partner"}]] },
+
+ { id:"gallus", n:"Gallus Cleaner", alias:{es:"Contrabandista de Wyen",en:"Smuggler of Wyen"},
+   race:"human", sex:"m", from:"wyen", nation:"demonlands", group:[],
+   look:{hair:"#3a2a22",skin:"#d8a878",eyes:"#3a3a3a",style:"short",extras:["eyepatch"],weapon:"sword",aura:"#7a2a2a"},
+   sword:["northgod",3], tier:"B", pw:42, role:{es:"Contrabandista · Santo del Norte",en:"Smuggler · North Saint"},
+   bio:{es:"Santo del estilo Dios del Norte y contrabandista del puerto de Wyen, con una cicatriz sobre el ojo derecho. Cruel y astuto, organiza el secuestro masivo de miembros de la tribu Doldia y no duda en sacrificar a sus propios aliados. Ayuda a Rudeus a cruzar el mar a cambio de favores, pero sus planes chocan con él en el Gran Bosque.",
+        en:"A North God Style Saint and smuggler of the port of Wyen, with a scar over his right eye. Cruel and cunning, he organizes the mass kidnapping of Doldia tribe members and doesn't hesitate to sacrifice his own allies. He helps Rudeus cross the sea in exchange for favors, but his plans clash with him in the Great Forest."},
+   rel:[["rudeus",{es:"Cliente y enemigo",en:"Client and enemy"}],["gyes",{es:"Víctima de sus secuestros",en:"Victim of his kidnappings"}]] },
+
+ { id:"soldat", n:"Soldat Heckler", alias:{es:"Líder de Stepped Leader",en:"Leader of Stepped Leader"},
+   race:"human", sex:"m", from:"central", nation:"north", group:[],
+   look:{hair:"#e2c27a",skin:"#efcfae",eyes:"#3a6aa8",style:"short",extras:[],weapon:"sword",aura:"#e8643a"},
+   sword:["swordgod",2], tier:"C", pw:34, role:{es:"Aventurero de rango S",en:"S-rank adventurer"},
+   bio:{es:"Aventurero de rango S, líder del grupo Stepped Leader en el norte del Continente Central. Arrogante, irascible y sin pelos en la lengua, odia a quien esconde lo que piensa, pero es un líder capaz que se desvive por ayudar. A Rudeus le recuerda a un Paul joven; intenta varias veces que se una a su grupo como mago fijo y lo lleva por primera vez a un burdel.",
+        en:"An S-rank adventurer, leader of the Stepped Leader party in the northern Central Continent. Arrogant, short-tempered and blunt, he hates people who hide their true thoughts, but he is a capable leader who goes out of his way to help. He reminds Rudeus of a young Paul; he repeatedly tries to recruit him as the party's permanent mage and takes him to a brothel for the first time."},
+   rel:[["rudeus",{es:"Compañero de aventuras",en:"Adventuring comrade"}],["elinalise",{es:"Viejo conocido",en:"Old acquaintance"}]] },
+
+ { id:"derrick", n:"Derrick Redbat", alias:{es:"Antiguo mago guardián de Ariel",en:"Ariel's former guardian mage"},
+   race:"human", sex:"m", from:"ars", nation:"asura", group:[],
+   look:{hair:"#6a4a3a",skin:"#efcfae",eyes:"#3a3a5a",style:"short",extras:[],weapon:"staff",aura:"#b8243a"},
+   magic:[2,"wind"], tier:"C", pw:28, role:{es:"Mago guardián",en:"Guardian mage"},
+   bio:{es:"Mago de rango Avanzado y guardián de la princesa Ariel antes que Fitz. De familia noble de clase media, es astuto y ambicioso, pero sensato: no comparte la crueldad de la alta nobleza del Palacio Plateado y comprende el peligro de las intrigas de Asura.",
+        en:"An Advanced-rank mage and Princess Ariel's guardian before Fitz. From a middle-class noble family, he is shrewd and ambitious but sensible: he doesn't share the cruelty of the Silver Palace's high nobility and understands the danger of Asura's intrigues."},
+   rel:[["ariel",{es:"Señora",en:"Lady"}],["sylphiette",{es:"Sucesora como guardiana",en:"Successor as guardian"}],["luke",{es:"Compañero",en:"Comrade"}]], sp:1 },
+
+ { id:"leo", n:"Leo", alias:{es:"La Bestia Sagrada",en:"The Holy Beast"},
+   race:"beast", sex:"m", from:"greatforest", nation:"doldia", group:["greyrat"],
+   look:{hair:"#d8d8e0",skin:"#d8d8e0",eyes:"#3a3a3a",style:"short",extras:["dog"],weapon:"none",aura:"#f3d78f"},
+   tier:"A", pw:68, role:{es:"Guardián de la familia",en:"Family guardian"},
+   bio:{es:"La Bestia Sagrada de la tribu Doldia, un gran perro de pelaje plateado que nace solo cada pocos siglos, cuando el mundo afronta una crisis, para acompañar a un héroe. Rudeus lo libera de unos traficantes; años después lo invoca como guardián de su casa y lo llama Leo. Es juguetón, muy inteligente y está protegido por un destino tan fuerte que Orsted lo usa para proteger a la familia de los planes de Hitogami. Más tarde acompaña a Lara.",
+        en:"The Doldia tribe's Holy Beast, a large silver-furred dog born only every few centuries, when the world faces a crisis, to accompany a hero. Rudeus frees him from smugglers; years later he summons him as his household's guardian and names him Leo. He is playful, very intelligent and protected by a fate so strong that Orsted uses it to shield the family from Hitogami's schemes. He later accompanies Lara."},
+   rel:[["rudeus",{es:"Salvador y amo",en:"Savior and master"}],["lara",{es:"Compañera elegida",en:"Chosen partner"}],["gyes",{es:"Guardián de la tribu",en:"Tribe guardian"}]] },
+
+ { id:"malta", n:"Malta", alias:{es:"Dios Ogro",en:"Ogre God"},
+   race:"ogre", sex:"m", from:"biheiril", nation:"biheiril", group:[],
+   look:{hair:"#3a2a22",skin:"#b8402a",eyes:"#d9b04a",style:"spiky",extras:["horns"],weapon:"fist",aura:"#c0392b"},
+   tier:"S", pw:78, role:{es:"Jefe de los ogros",en:"Chief of the ogres"},
+   bio:{es:"Jefe de la tribu de los ogros, de casi tres metros, piel roja, colmillos y grandes cuernos. Honorable y protector, jamás ataca a quien no combate. Geese lo engaña para que se una a la cacería contra los Superd, pero cuando Atofe toma como rehenes a los no combatientes de su isla se retira, se rinde a Rudeus y lucha a su lado contra Geese. Muere en el combate final contra Badigadi.",
+        en:"Chief of the ogre tribe, nearly three meters tall, with red skin, tusks and great horns. Honorable and protective, he never attacks non-combatants. Geese tricks him into joining the hunt against the Superd, but when Atofe takes his island's non-combatants hostage he withdraws, surrenders to Rudeus and fights alongside him against Geese. He dies in the final battle against Badigadi."},
+   rel:[["geese",{es:"Lo engañó",en:"Deceived him"}],["rudeus",{es:"Aliado",en:"Ally"}],["badigadi",{es:"Rival final",en:"Final foe"}]], sp:1 }
 ];
 
 MT.groups = {
@@ -600,6 +648,8 @@ MT.malImages = {
   rowin:[118291,"/images/characters/4/457318.jpg"], rokari:[118293,"/images/characters/7/457319.jpg"],
   nokopara:[111743,"/images/characters/13/277930.jpg"],
   arumanfi:[118277,"/images/characters/13/460707.jpg"],
+  laws:[117897,"/images/characters/8/267241.jpg"], gallus:[219418,"/images/characters/16/491679.jpg"],
+  soldat:[118205,"/images/characters/5/591403.jpg"], derrick:[118203,"/images/characters/11/516107.jpg"],
   lucie:[115183,"/images/characters/4/480105.jpg"]
 };
 MT.characters.forEach(c => { const m = MT.malImages[c.id]; if (m && !c.img) { c.mal = m[0]; c.img = "https://cdn.myanimelist.net" + m[1]; } });

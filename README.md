@@ -6,11 +6,11 @@ Atlas fan **no oficial**, bilingüe (ES/EN), del universo de *Mushoku Tensei*: m
 
 ## Características
 - 🗺️ **Mapa oficial** de las novelas ligeras (traducción fan de Fajeri, enlazado desde la wiki de Fandom) con marcadores interactivos, zoom, arrastre, filtros por continente y fichas de cada lugar.
-- 🧙 **69 personajes** con retrato ilustrado, ficha, rangos, relaciones y eventos en los que aparecen.
+- 🧙 **75 personajes** con imagen, ficha, rangos, relaciones, eventos y, para los principales, personalidad, habilidades, historia ampliada y curiosidades.
 - 🌳 **Árbol genealógico** interactivo: casas Greyrat (Notos, Boreas), Latreia, Grimoire, Anemoi Asura, Migurdia y Superdia, con resaltado de padres, parejas e hijos y filtro por casa.
 - 📜 **Cronología** de 8 eras y **55 eventos** (desde el Dios Creador hasta el regreso de Laplace) con formato qué/cuándo/dónde/quiénes, descripciones amplias e imágenes del anime.
 - ⚔️ **Los Siete Grandes Poderes** con sus emblemas oficiales, la historia del ranking, los guerreros de nivel divino y una tabla de niveles.
-- 🏰 **Reinos, razas y cosmos** (el Mundo de los Seis Rostros).
+- 🏰 **Reinos, cosmos** (el Mundo de los Seis Rostros) y **14 razas**, cada una con su página: aspecto, rasgos, historia, cultura, tribus y personajes.
 - ✨ **Magia**: métodos de lanzamiento, fundamentos, un grimorio de 66 hechizos por escuela y rango (con animaciones de la serie) y los 10 ojos demoníacos.
 - 🗡️ **Esgrima**: aura de batalla y los estilos Dios de la Espada, del Agua y del Norte con sus técnicas, rangos y practicantes.
 - 🔎 Búsqueda global (`/` o `Ctrl+K`), modo **spoilers** activable, ES/EN y diseño adaptable a móvil.
@@ -34,6 +34,7 @@ Todo el contenido está en `js/data/`:
 - `history.js` — eras y eventos.
 - `family.js` — árbol genealógico (personas, coordenadas en el lienzo y uniones).
 - `arcana.js` — métodos de magia, hechizos, ojos demoníacos y estilos de espada.
+- `lore-races.js` y `lore-chars.js` — lore ampliado de razas y personajes.
 
 Las imágenes de MyAnimeList están en `MT.malImages` (al final de `characters.js`); las de lugares y continentes, en el campo `img` de `world.js`; el mapa, en `MAP` dentro de `art.js`. Cada entrada acepta además un campo opcional `img:"assets/img/archivo.jpg"` para usar una imagen propia en lugar de la ilustración generada.
 Los textos de interfaz están en `js/i18n.js`.

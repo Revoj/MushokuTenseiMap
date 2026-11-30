@@ -574,3 +574,23 @@ body[data-route=family] .foot{display:none}
 .sr-body p{margin:0 0 .2rem;color:var(--muted);font-size:.94rem}
 .sr-body .who-line{margin-top:.3rem}
 @media (max-width:760px){.ss-head{grid-template-columns:1fr}.srank{grid-template-columns:1fr}}
+
+/* ---------- Lore de personajes y razas ---------- */
+.lore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:.9rem;margin-top:.9rem}
+.lore-grid .lore{margin:0}
+.lore-grid .lore.wide{grid-column:1/-1}
+.lore h3{margin:0 0 .5rem}
+.lore p{margin:0}
+.lore-list{margin:0;padding-left:1.1rem;color:#3a2a1a}
+.lore-list li{margin:.25rem 0}
+.lore-list b{color:#8d2b2b}
+.race-head{display:grid;grid-template-columns:minmax(240px,380px) 1fr;overflow:hidden;box-shadow:inset 0 0 0 1px var(--c),var(--shadow)}
+.rh-img{min-height:260px;background:#0a0e1a}
+.rh-img .pimg>svg,.rh-img>svg{width:100%;height:100%}
+.rh-txt{padding:1.2rem 1.4rem}
+.rh-txt h1{margin:.2rem 0 .4rem;font:700 clamp(1.8rem,4vw,2.6rem)/1.05 var(--f-title);color:var(--gold-2)}
+.rh-txt p{color:var(--muted)}
+.rh-txt .facts{margin-top:.8rem}
+.race-card .emb{display:block}
+.race-card h3 a{color:inherit}
+@media (max-width:760px){.race-head{grid-template-columns:1fr}}

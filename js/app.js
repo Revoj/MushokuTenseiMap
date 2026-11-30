@@ -111,7 +111,7 @@
     const u = U();
     const steps = i => `<div class="rank-steps">${MT.ranks.map((_, k) => `<i class="${k <= i ? 'on' : ''}"></i>`).join('')}</div>`;
     const facts = [
-      [u.race, `<a href="#/nations">${L(RC[c.race]?.n)}</a>`],
+      [u.race, `<a href="#/race/${c.race}">${L(RC[c.race]?.n)}</a>`],
       [u.origin, c.from ? `<a href="${placeHref(c.from)}">${placeName(c.from)}</a>` : '—'],
       [u.affiliation, c.nation ? `<a href="#/nations">${L(N[c.nation]?.n)}</a>` : '—'],
       [u.role, L(c.role)],
@@ -128,10 +128,47 @@
         <h1>${esc(c.n)}</h1><p class="alias">${L(c.alias)}</p>${MT.family.people.some(p => p.c === c.id) ? `<p><a class="btn ghost small" href="#/family?f=${c.id}">${Art.icon('family')} ${u.inTree}</a></p>` : ''}
         <div class="parch sheet"><dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
         <div class="parch sheet"><h3>${u.bioT}</h3><div class="bio"><p>${L(c.bio)}</p></div></div>
+        ${loreBlock(c)}
         ${rels ? `<h2 class="sec">${u.relations}</h2><div class="rel-list">${rels}</div>` : ''}
         ${evs.length ? `<h2 class="sec">${u.appearsIn}</h2><div class="ev-list">${evs.map(evCard).join('')}</div>` : ''}
       </div></div>`;
     return `<section class="page">${spWrap(c.sp, content)}</section>`;
+  }
+
+  function loreBlock(c) {
+    const u = U(), lo = MT.charLore && MT.charLore[c.id];
+    if (!lo) return '';
+    const li = arr => `<ul class="lore-list">${arr.map(x => `<li>${L(x)}</li>`).join('')}</ul>`;
+    return `<div class="lore-grid">
+      ${lo.p ? `<div class="parch sheet lore"><h3>${u.personalityT}</h3><p>${L(lo.p)}</p></div>` : ''}
+      ${lo.a ? `<div class="parch sheet lore"><h3>${u.abilitiesT}</h3>${li(lo.a)}</div>` : ''}
+      ${lo.s ? spWrap(lo.ssp, `<div class="parch sheet lore"><h3>${u.storyT}</h3><p>${L(lo.s)}</p></div>`) : ''}
+      ${lo.t ? `<div class="parch sheet lore"><h3>${u.triviaT}</h3>${li(lo.t)}</div>` : ''}</div>`;
+  }
+
+  /* --- Razas --- */
+  function viewRace(rid) {
+    const r = RC[rid]; if (!r) return viewNotFound();
+    const u = U(), lo = (MT.raceLore || {})[rid] || {};
+    const members = MT.characters.filter(c => c.race === rid);
+    const pic = lo.img ? Art.photo(lo.img, Art.emblem('star', r.col, Art.hash(rid))) : Art.emblem('star', r.col, Art.hash(rid));
+    const li = arr => `<ul class="lore-list">${arr.map(x => `<li>${L(x)}</li>`).join('')}</ul>`;
+    const homes = (lo.home || []).map(h => `<a href="${placeHref(h)}">${placeName(h)}</a>`).join(' · ');
+    const others = MT.races.filter(x => x.id !== rid).map(x => `<a class="chip" href="#/race/${x.id}"><span class="dot" style="background:${x.col}"></span>${L(x.n)}</a>`).join('');
+    const content = `<div class="crumbs"><a href="#/">${u.nav.home}</a>›<a href="#/nations">${u.nav.nations}</a>›<span>${L(r.n)}</span></div>
+      <div class="race-head frame" style="--c:${r.col}"><div class="rh-img">${pic}</div>
+        <div class="rh-txt"><div class="eyebrow">${u.racesT}</div><h1>${L(r.n)}</h1><p>${L(r.d)}</p>
+          <dl class="facts"><div><dt>${u.lifespan}</dt><dd>${L(r.life)}</dd></div>${homes ? `<div><dt>${u.raceHome}</dt><dd>${homes}</dd></div>` : ''}${lo.lang ? `<div><dt>${u.raceLang}</dt><dd>${L(lo.lang)}</dd></div>` : ''}<div><dt>${u.raceMembers}</dt><dd>${members.length}</dd></div></dl></div></div>
+      <div class="lore-grid" style="margin-top:1.2rem">
+        ${lo.look ? `<div class="parch sheet lore"><h3>${u.raceLook}</h3><p>${L(lo.look)}</p></div>` : ''}
+        ${lo.traits ? `<div class="parch sheet lore"><h3>${u.raceTraits}</h3>${li(lo.traits)}</div>` : ''}
+        ${lo.history ? `<div class="parch sheet lore wide"><h3>${u.raceHistory}</h3><p>${L(lo.history)}</p></div>` : ''}
+        ${lo.culture ? `<div class="parch sheet lore"><h3>${u.raceCulture}</h3><p>${L(lo.culture)}</p></div>` : ''}
+        ${lo.sub ? `<div class="parch sheet lore"><h3>${u.raceSub}</h3><ul class="lore-list">${lo.sub.map(x => `<li><b>${L(x.n)}</b> — ${L(x.d)}</li>`).join('')}</ul></div>` : ''}
+      </div>
+      ${members.length ? `<h2 class="sec">${u.raceMembers}</h2><div class="grid">${members.map(charCard).join('')}</div>` : ''}
+      <h2 class="sec">${u.otherRaces}</h2><div class="toolbar">${others}</div>`;
+    return `<section class="page">${content}</section>`;
   }
 
   /* --- Mapa --- */
@@ -306,10 +343,12 @@
       <dl class="facts" style="margin-top:.6rem"><div><dt>${u.gov}</dt><dd>${L(n.gov)}</dd></div><div><dt>${u.capital}</dt><dd><a href="#/place/${n.cap}">${placeName(n.cap)}</a></dd></div></dl>
       ${n.who.length ? `<div style="margin-top:.7rem"><dt style="font:600 .68rem var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:#8a6a3a">${u.notable}</dt><div class="avatars" style="margin-top:.3rem">${n.who.filter(w => C[w]).map(w => `<a href="#/character/${w}" title="${esc(C[w].n)}">${Art.portrait(C[w])}</a>`).join('')}</div></div>` : ''}</div></article>`)).join('');
     const races = MT.races.map(r => {
-      const ex = MT.characters.filter(c => c.race === r.id && !c.sp).slice(0, 6);
-      return `<article class="god parch"><div class="emb">${ex[0] ? Art.portrait(ex[0]) : Art.emblem('star', r.col, Art.hash(r.id))}</div>
-        <div><h3>${L(r.n)}</h3><div class="tag" style="margin:.3rem 0">${u.lifespan}: ${L(r.life)}</div><p style="margin:.3rem 0">${L(r.d)}</p>
-        ${ex.length ? `<div class="avatars">${ex.map(c => `<a href="#/character/${c.id}" title="${esc(c.n)}">${Art.portrait(c)}</a>`).join('')}</div>` : ''}</div></article>`;
+      const ex = MT.characters.filter(c => c.race === r.id && !c.sp).slice(0, 6), lo = (MT.raceLore || {})[r.id] || {};
+      const pic = lo.img ? Art.photo(lo.img, ex[0] ? Art.portrait(ex[0]) : Art.emblem('star', r.col, Art.hash(r.id))) : ex[0] ? Art.portrait(ex[0]) : Art.emblem('star', r.col, Art.hash(r.id));
+      return `<article class="god parch race-card"><a class="emb" href="#/race/${r.id}">${pic}</a>
+        <div><h3><a href="#/race/${r.id}">${L(r.n)}</a></h3><div class="tag" style="margin:.3rem 0">${u.lifespan}: ${L(r.life)}</div><p style="margin:.3rem 0">${L(r.d)}</p>
+        ${ex.length ? `<div class="avatars">${ex.map(c => `<a href="#/character/${c.id}" title="${esc(c.n)}">${Art.portrait(c)}</a>`).join('')}</div>` : ''}
+        <p style="margin:.5rem 0 0"><a href="#/race/${r.id}">${u.seeRace} →</a></p></div></article>`;
     }).join('');
     return page(u.nav.nations, u.nTitle, u.nLead, `<h2 class="sec">${u.nationsT}</h2><div class="n-grid">${nations}</div><h2 class="sec">${u.racesT}</h2><div class="god-grid">${races}</div>`);
   }
@@ -502,7 +541,7 @@
 
   /* ---------- Router ---------- */
   const ROUTES = {
-    '': [viewHome], map: [viewMap, bindMap], characters: [viewCharacters, bindCharacters], character: [viewCharacter], family: [viewFamily, bindFamily],
+    '': [viewHome], map: [viewMap, bindMap], characters: [viewCharacters, bindCharacters], character: [viewCharacter], race: [viewRace], family: [viewFamily, bindFamily],
     place: [viewPlace], timeline: [viewTimeline, bindTimeline], events: [viewEvents, bindEvents], event: [viewEvent],
     rankings: [viewRankings], nations: [viewNations], cosmos: [viewCosmos, bindCosmos], magic: [viewMagic, bindMagic], swords: [viewSwords]
   };

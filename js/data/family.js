@@ -47,7 +47,7 @@ MT.family = {
     { id: "cliff", c: "cliff", h: "grimoire", r: ["human", "hobbit"], x: 295, y: 720 },
     { id: "elinalise", c: "elinalise", h: "sylph", r: ["elf"], x: 425, y: 720 },
     { id: "elinapartner", n: { es: "Pareja de Elinalise", en: "Elinalise's partner" }, h: "sylph", r: ["human"], unk: 1, x: 539, y: 720 },
-    { id: "laws", n: "Laws", mal: "/images/characters/8/267241.jpg", h: "sylph", r: ["elf", "human"], x: 490, y: 830 },
+    { id: "laws", c: "laws", h: "sylph", r: ["elf", "human"], x: 490, y: 830 },
     { id: "sylphmom", n: { es: "Madre de Sylphie", en: "Sylphie's mother" }, h: "sylph", r: ["human", "beast"], x: 584, y: 830 },
     { id: "sylphiette", c: "sylphiette", h: "sylph", r: ["human", "elf", "beast"], x: 867, y: 980 },
     { id: "clive", c: "clive", h: "grimoire", r: ["human", "elf", "hobbit"], x: 358, y: 1160, sp: 1 },

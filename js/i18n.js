@@ -17,6 +17,7 @@ MT.ui = {
     ftNote:"Basado en el árbol genealógico de la familia Greyrat elaborado por fans a partir de las novelas. Las últimas generaciones (hijos y nietos de Rudeus) aparecen en epílogos y obras complementarias; Ctrl + rueda para hacer zoom.",
     castT:"Cómo se lanza la magia", factsT:"Fundamentos", grimoireT:"Grimorio de hechizos", grimoireNote:"Hechizos conocidos por escuela y rango. Los que tienen la etiqueta GIF muestran la animación de la serie.", rankNone:"Rango no especificado", eyesT:"Ojos demoníacos", toSwords:"Ver los estilos de espada",
     swTitle:"Esgrima", swLead:"El aura de batalla y los tres grandes estilos: Dios de la Espada, Dios del Agua y Dios del Norte.", auraT:"El aura de batalla", hq:"Sede", techniquesT:"Técnicas", rosterT:"Rangos y practicantes",
+    personalityT:"Personalidad", abilitiesT:"Poderes y habilidades", storyT:"Más allá de su historia", triviaT:"Curiosidades", raceLook:"Aspecto", raceTraits:"Rasgos y dones", raceHistory:"Historia", raceCulture:"Cultura y costumbres", raceSub:"Tribus y ramas", raceMembers:"Personajes de esta raza", raceHome:"Dónde viven", raceLang:"Idioma", seeRace:"Ver la raza", otherRaces:"Otras razas",
     portalsTitle:"Elige tu camino", featured:"Figuras destacadas",
     portals:{
       map:"Continentes, ciudades y laberintos en un mapa interactivo.",
@@ -80,6 +81,7 @@ MT.ui = {
     ftNote:"Based on the fan-made Greyrat family tree compiled from the novels. The last generations (Rudeus's children and grandchildren) appear in epilogues and side stories; Ctrl + wheel to zoom.",
     castT:"How magic is cast", factsT:"Fundamentals", grimoireT:"Spell grimoire", grimoireNote:"Known spells by school and rank. Those tagged GIF show the animation from the series.", rankNone:"Rank not specified", eyesT:"Demon eyes", toSwords:"See the sword styles",
     swTitle:"Swordplay", swLead:"Battle aura and the three great styles: Sword God, Water God and North God.", auraT:"Battle aura", hq:"Headquarters", techniquesT:"Techniques", rosterT:"Ranks and practitioners",
+    personalityT:"Personality", abilitiesT:"Powers & abilities", storyT:"Beyond their story", triviaT:"Trivia", raceLook:"Appearance", raceTraits:"Traits & gifts", raceHistory:"History", raceCulture:"Culture & customs", raceSub:"Tribes & branches", raceMembers:"Characters of this race", raceHome:"Where they live", raceLang:"Language", seeRace:"See the race", otherRaces:"Other races",
     portalsTitle:"Choose your path", featured:"Featured figures",
     portals:{
       map:"Continents, cities and labyrinths on an interactive map.",
