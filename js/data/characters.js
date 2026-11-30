@@ -12,7 +12,7 @@ MT.characters = [
  { id:"rudeus", n:"Rudeus Greyrat", alias:{es:"«El Cenagal» · Rudeus del Pantano",en:"\"Quagmire\" Rudeus"},
    race:"human", sex:"m", from:"buena", nation:"ranoa", group:["greyrat","dead-end"],
    look:{hair:"#6b4a2b",skin:"#f1d2b0",eyes:"#4f8a5b",style:"short",extras:[],weapon:"staff",aura:"#3d8fe0"},
-   magic:[3,"water"], tier:"S", pw:78, role:{es:"Protagonista · Mago",en:"Protagonist · Mage"},
+   magic:[4,"water"], tier:"S", pw:78, role:{es:"Protagonista · Mago",en:"Protagonist · Mage"},
    bio:{es:"Un hombre de 34 años que murió en Japón y renació en el mundo de los Seis Rostros, conservando sus recuerdos. Prodigio de la magia sin encantamiento, Santo del Agua desde niño, decide vivir esta vida «en serio». Tras el Incidente de Desplazamiento recorre el mundo, funda una familia y queda atrapado en la guerra entre dos dioses.",
         en:"A 34-year-old man who died in Japan and was reborn in the Six-Faced World with his memories intact. A prodigy of chantless magic and a Water Saint since childhood, he resolves to live this life \"for real\". After the Displacement Incident he travels the world, builds a family and is caught in the war between two gods."},
    rel:[["paul",{es:"Padre",en:"Father"}],["zenith",{es:"Madre",en:"Mother"}],["roxy",{es:"Maestra",en:"Teacher"}],["sylphiette",{es:"Amiga de la infancia",en:"Childhood friend"}],["eris",{es:"Alumna y compañera de viaje",en:"Student & travel companion"}],["ruijerd",{es:"Mentor y amigo",en:"Mentor & friend"}],["orsted",{es:"Rival → jefe",en:"Rival → boss"}],["hitogami",{es:"Le habla en sueños",en:"Speaks to him in dreams"}],["zanoba",{es:"Discípulo y amigo",en:"Disciple & friend"}]] },
@@ -357,7 +357,7 @@ MT.characters = [
  { id:"isolde", n:"Isolde Cruel", alias:{es:"Emperador del Agua",en:"Water Emperor"},
    race:"human", sex:"f", from:"ars", nation:"asura", group:[],
    look:{hair:"#5a7ab0",skin:"#f1d2b4",eyes:"#3a5a8a",style:"pony",extras:[],weapon:"sword",aura:"#3a8ab8"},
-   sword:["watergod",2], tier:"A", pw:60, role:{es:"Espadachina",en:"Swordswoman"},
+   sword:["watergod",5], tier:"A", pw:60, role:{es:"Espadachina",en:"Swordswoman"},
    bio:{es:"Nieta y discípula de Reida, la Diosa del Agua. Emperador del estilo Dios del Agua y heredera de la escuela, se ve envuelta en la guerra sucesoria de Asura.",
         en:"Granddaughter and disciple of Reida, the Water God. A Water God Style Emperor and heir to the school, she is drawn into Asura's succession war."},
    rel:[["reida",{es:"Abuela y maestra",en:"Grandmother and master"}]], sp:1 },
@@ -365,7 +365,7 @@ MT.characters = [
  { id:"nina", n:"Nina Farion", alias:{es:"Santa de la Espada",en:"Sword Saint"},
    race:"human", sex:"f", from:"sanctuary", nation:"north", group:[],
    look:{hair:"#2c3448",skin:"#f1d2b4",eyes:"#3a4a6a",style:"pony",extras:[],weapon:"sword",aura:"#e8643a"},
-   sword:["swordgod",3], tier:"B", pw:48, role:{es:"Espadachina",en:"Swordswoman"},
+   sword:["swordgod",4], tier:"B", pw:48, role:{es:"Espadachina",en:"Swordswoman"},
    bio:{es:"Nieta de Gal Farion y promesa del Santuario de la Espada. Fue la rival de Eris durante su entrenamiento: perder ante ella la obligó a madurar.",
         en:"Gal Farion's granddaughter and a prodigy of the Sword Sanctuary. She was Eris's rival during her training: losing to her forced Nina to grow up."},
    rel:[["eris",{es:"Rival",en:"Rival"}],["gal_farion",{es:"Abuelo",en:"Grandfather"}],["jino",{es:"Amigo de la infancia",en:"Childhood friend"}]] },
@@ -373,7 +373,7 @@ MT.characters = [
  { id:"jino", n:"Jino Britz", alias:{es:"El chico del Santuario",en:"The Sanctuary boy"},
    race:"human", sex:"m", from:"sanctuary", nation:"north", group:[],
    look:{hair:"#6a4a2a",skin:"#efcfae",eyes:"#4a3a2a",style:"short",extras:[],weapon:"sword",aura:"#e8643a"},
-   sword:["swordgod",3], tier:"A", pw:62, role:{es:"Espadachín",en:"Swordsman"},
+   sword:["swordgod",6], tier:"A", pw:62, role:{es:"Espadachín",en:"Swordsman"},
    bio:{es:"Joven aprendiz del Santuario de la Espada, tímido y enamorado de Nina. Con los años llega mucho más lejos de lo que nadie esperaba dentro del estilo Dios de la Espada.",
         en:"A young Sword Sanctuary apprentice, shy and in love with Nina. Over the years he goes much further in the Sword God Style than anyone expected."},
    rel:[["nina",{es:"Amor",en:"Love"}],["gal_farion",{es:"Maestro",en:"Master"}]], sp:1 },
@@ -453,7 +453,7 @@ MT.characters = [
  { id:"sandor", n:"Sandor von Grandeur", alias:{es:"Un viejo guerrero del norte",en:"An old northern warrior"},
    race:"human", sex:"m", from:"ars", nation:"asura", group:[],
    look:{hair:"#b8b0a0",skin:"#e7c09a",eyes:"#4a4a4a",style:"short",extras:["beard"],weapon:"sword",aura:"#5a8a6a"},
-   sword:["northgod",4], tier:"S", pw:80, role:{es:"Espadachín",en:"Swordsman"},
+   sword:["northgod",6], tier:"S", pw:80, role:{es:"Espadachín",en:"Swordsman"},
    bio:{es:"Veterano de aspecto amable al servicio de Ariel. Bajo ese nombre se esconde un antiguo Dios del Norte, maestro del estilo más imprevisible.",
         en:"A kindly-looking veteran in Ariel's service. Behind that name hides a former North God, master of the most unpredictable style."},
    rel:[["ariel",{es:"Señora",en:"Lady"}],["dohga",{es:"Compañero",en:"Comrade"}]], sp:1 },
@@ -461,7 +461,7 @@ MT.characters = [
  { id:"dohga", n:"Dohga", alias:{es:"El gigante gentil",en:"The gentle giant"},
    race:"human", sex:"m", from:"ars", nation:"asura", group:[],
    look:{hair:"#5a4a3a",skin:"#d8a878",eyes:"#4a3a2a",style:"bald",extras:[],weapon:"fist",aura:"#5a8a6a"},
-   sword:["northgod",3], tier:"B", pw:46, role:{es:"Guardia",en:"Guard"},
+   sword:["northgod",5], tier:"B", pw:46, role:{es:"Guardia",en:"Guard"},
    bio:{es:"Corpulento y bonachón guardia del palacio de Asura, de pocas palabras. Usa el estilo Dios del Norte y se convierte en un aliado fiel de Rudeus.",
         en:"A huge, good-natured guard of the Asura palace, a man of few words. He uses the North God Style and becomes a loyal ally of Rudeus."},
    rel:[["sandor",{es:"Compañero",en:"Comrade"}],["ariel",{es:"Señora",en:"Lady"}]], sp:1 },
@@ -528,7 +528,39 @@ MT.characters = [
    tier:"D", pw:6, role:{es:"Hija",en:"Daughter"},
    bio:{es:"Hija menor de Rudeus y Sylphie. Ya adulta, se casa con el príncipe Edward de la familia real de Asura.",
         en:"Youngest daughter of Rudeus and Sylphie. As an adult she marries Prince Edward of Asura's royal family."},
-   rel:[["rudeus",{es:"Padre",en:"Father"}],["sylphiette",{es:"Madre",en:"Mother"}],["lucie",{es:"Hermana",en:"Sister"}],["ariel",{es:"Suegra",en:"Mother-in-law"}]], sp:1 }
+   rel:[["rudeus",{es:"Padre",en:"Father"}],["sylphiette",{es:"Madre",en:"Mother"}],["lucie",{es:"Hermana",en:"Sister"}],["ariel",{es:"Suegra",en:"Mother-in-law"}]], sp:1 },
+
+ { id:"urupen", n:"Urupen", alias:{es:"Dios Dragón de la Guerra de Laplace",en:"Dragon God of the Laplace War"},
+   race:"dragon", sex:"m", from:"ars", nation:null, group:["dragon","heroes","powers"],
+   look:{hair:"#d8c27a",skin:"#efe1d0",eyes:"#d4ac55",style:"long",extras:[],weapon:"fist",aura:"#d4ac55"},
+   tier:"SSS", pw:96, role:{es:"Héroe · Dios Dragón",en:"Hero · Dragon God"},
+   bio:{es:"Mestizo de raza dragón y humana, con el cabello mezcla de oro y plata. Era el candidato más débil de su generación y el Dios Dragón con menos maná de la historia, pero creó un estilo de combate propio y es recordado como el mayor genio entre los Dioses Dragón. Lideró al grupo de héroes de la Guerra de Laplace y derrotó al Dios Demonio, intercambiando con él su puesto en los Siete Grandes Poderes (del 4.º al 2.º). Siglos después, Orsted recuperó sus escritos y técnicas.",
+        en:"A dragon-human hybrid with hair of mixed gold and silver. He was the weakest candidate of his generation and the Dragon God with the least mana in history, yet he created his own fighting style and is remembered as the greatest genius among the Dragon Gods. He led the hero party of the Laplace War and defeated the Demon God, swapping their places in the Seven Great Powers (from 4th to 2nd). Centuries later, Orsted recovered his writings and techniques."},
+   rel:[["perugius",{es:"Protegido",en:"Protégé"}],["kalman1",{es:"Compañero de armas",en:"Comrade in arms"}],["laplace",{es:"Enemigo derrotado",en:"Defeated foe"}],["ruijerd",{es:"Rival en la guerra",en:"Wartime rival"}],["orsted",{es:"Heredero de sus técnicas",en:"Heir to his techniques"}]] },
+
+ { id:"kalman1", n:"Kalman I (Carl Rybak)", alias:{es:"Primer Dios del Norte",en:"First North God"},
+   race:"human", sex:"m", from:"ars", nation:"north", group:["heroes","powers"],
+   look:{hair:"#5a4a3a",skin:"#e7c09a",eyes:"#4a4a4a",style:"short",extras:["beard"],weapon:"sword",aura:"#5a8a6a"},
+   sword:["northgod",6], tier:"SS", pw:84, role:{es:"Héroe · Espadachín",en:"Hero · Swordsman"},
+   bio:{es:"Fundador del estilo Dios del Norte y uno de los tres héroes que sobrevivieron a la Guerra de Laplace. Su filosofía —sobrevivir y adaptarse por encima de cualquier forma fija— dio origen a las muchas facciones del estilo. Derrotó a Atofe, la general más temida de Laplace, y se casó con ella. A partir de su sucesor, el heredero oficial del estilo toma el nombre de Kalman.",
+        en:"Founder of the North God Style and one of the three heroes who survived the Laplace War. His philosophy — survive and adapt above any fixed form — gave rise to the style's many factions. He defeated Atofe, Laplace's most feared general, and married her. From his successor onward, the style's official heir takes the name Kalman."},
+   rel:[["atofe",{es:"Esposa",en:"Wife"}],["urupen",{es:"Compañero de armas",en:"Comrade in arms"}],["perugius",{es:"Compañero de armas",en:"Comrade in arms"}],["sandor",{es:"Sucesor (Kalman II)",en:"Successor (Kalman II)"}],["alexander",{es:"Descendiente (Kalman III)",en:"Descendant (Kalman III)"}]] },
+
+ { id:"arumanfi", n:"Arumanfi el Brillante", alias:{es:"Espíritu de la luz de Perugius",en:"Perugius's spirit of light"},
+   race:"spirit", sex:"m", from:"chaosbreaker", nation:"sky", group:[],
+   look:{hair:"#f2f2f2",skin:"#f6efe2",eyes:"#d4ac55",style:"short",extras:["veil"],weapon:"sword",aura:"#f3d78f"},
+   tier:"A", pw:70, role:{es:"Espíritu familiar",en:"Familiar spirit"},
+   bio:{es:"Uno de los doce espíritus ancestrales de Perugius, capaz de moverse a la velocidad de la luz. Cuando apareció la esfera roja sobre Fittoa, Perugius lo envió a investigar y a eliminar a cualquier sospechoso de querer liberar a Laplace. Sirve de mensajero e inspecciona los monumentos de los Siete Grandes Poderes.",
+        en:"One of Perugius's twelve ancient spirits, able to move at the speed of light. When the red orb appeared over Fittoa, Perugius sent him to investigate and eliminate anyone suspected of trying to free Laplace. He serves as a messenger and inspects the Seven Great Powers monuments."},
+   rel:[["perugius",{es:"Amo",en:"Master"}],["sylvaril",{es:"Compañera",en:"Fellow spirit"}]] },
+
+ { id:"sylvaril", n:"Sylvaril", alias:{es:"Secretaria del Chaos Breaker",en:"Secretary of the Chaos Breaker"},
+   race:"spirit", sex:"f", from:"chaosbreaker", nation:"sky", group:[],
+   look:{hair:"#3a3a4a",skin:"#f2e8dc",eyes:"#5a5a7a",style:"long",extras:["veil"],weapon:"none",aura:"#9b7be0"},
+   tier:"B", pw:50, role:{es:"Espíritu familiar",en:"Familiar spirit"},
+   bio:{es:"Espíritu enmascarado que actúa como secretaria y mano derecha de Perugius en el Chaos Breaker. Recibe a los visitantes de la fortaleza y transmite las órdenes de su señor a los demás espíritus.",
+        en:"A masked spirit who acts as Perugius's secretary and right hand aboard the Chaos Breaker. She receives the fortress's visitors and relays her lord's orders to the other spirits."},
+   rel:[["perugius",{es:"Amo",en:"Master"}],["arumanfi",{es:"Compañero",en:"Fellow spirit"}]] }
 ];
 
 MT.groups = {
@@ -567,6 +599,7 @@ MT.malImages = {
   gyes:[118259,"/images/characters/8/457282.jpg"], gustav:[118257,"/images/characters/5/457255.jpg"],
   rowin:[118291,"/images/characters/4/457318.jpg"], rokari:[118293,"/images/characters/7/457319.jpg"],
   nokopara:[111743,"/images/characters/13/277930.jpg"],
+  arumanfi:[118277,"/images/characters/13/460707.jpg"],
   lucie:[115183,"/images/characters/4/480105.jpg"]
 };
 MT.characters.forEach(c => { const m = MT.malImages[c.id]; if (m && !c.img) { c.mal = m[0]; c.img = "https://cdn.myanimelist.net" + m[1]; } });

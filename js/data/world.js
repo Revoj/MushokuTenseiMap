@@ -209,7 +209,10 @@ MT.races = [
        en:"Undersea peoples who control the seas and keep passage treaties with humans."}},
   { id:"dragon", col:"#d45f45", n:{es:"Raza dragón",en:"Dragon race"}, life:{es:"Milenios",en:"Millennia"},
     d:{es:"Restos del antiguo Mundo de los Dragones. Muy pocos sobreviven; entre ellos Orsted y Perugius.",
-       en:"Remnants of the ancient Dragon World. Very few survive, among them Orsted and Perugius."}}
+       en:"Remnants of the ancient Dragon World. Very few survive, among them Orsted and Perugius."}},
+  { id:"spirit", col:"#f3d78f", n:{es:"Espíritus",en:"Spirits"}, life:{es:"Mientras dure el maná que los sostiene",en:"As long as the mana sustaining them lasts"},
+    d:{es:"Seres creados o invocados con maná. Los más poderosos, como los doce espíritus ancestrales de Perugius, pueden existir durante siglos gracias a artes secretas de la Rey Dragón Acorazado Dora.",
+       en:"Beings created or summoned from mana. The most powerful, like Perugius's twelve ancient spirits, can exist for centuries thanks to secret arts of Armored Dragon King Dora."}}
 ];
 
 /* Cosmología: el antiguo Mundo de los Seis Rostros */
@@ -295,26 +298,61 @@ MT.swordStyles = [
 ];
 
 /* Los Siete Grandes Poderes (orden canónico) */
-MT.sevenPowers = [
-  { n:1, title:{es:"Dios de la Técnica",en:"Technique God"}, holder:"laplace", sym:"hand",
-    d:{es:"La mitad «técnica» de Laplace. Fue quien estableció y nombró el sistema de los Siete Grandes Poderes. Su paradero es desconocido.",
-       en:"Laplace's \"technique\" half. He established and named the Seven Great Powers system. His whereabouts are unknown."}},
-  { n:2, title:{es:"Dios Dragón",en:"Dragon God"}, holder:"orsted", sym:"dragon",
-    d:{es:"Orsted. El ser de combate más fuerte que camina por el mundo; domina prácticamente todas las artes mágicas y marciales.",
-       en:"Orsted. The strongest combatant walking the world; he masters virtually every magical and martial art."}},
-  { n:3, title:{es:"Dios de la Lucha",en:"Fighting God"}, holder:null, sym:"armor",
-    d:{es:"Título ligado a la legendaria Armadura del Dios de la Lucha. Quien la viste obtiene un poder abrumador… a cambio de su voluntad.",
-       en:"A title tied to the legendary Fighting God Armor. Whoever wears it gains overwhelming power… at the cost of their will."}},
-  { n:4, title:{es:"Dios Demonio",en:"Demon God"}, holder:"laplace", sym:"horn",
-    d:{es:"La mitad «demonio» de Laplace, sellada tras la Guerra de Laplace y destinada a reencarnar.",
-       en:"Laplace's \"demon\" half, sealed after the Laplace War and destined to reincarnate."}},
-  { n:5, title:{es:"Dios de la Muerte",en:"Death God"}, holder:"randolph", sym:"skull",
-    d:{es:"Randolph Marianne, espadachín de aspecto cadavérico y maestro del engaño en combate.",
-       en:"Randolph Marianne, a corpse-like swordsman and master of deception in combat."}},
-  { n:6, title:{es:"Dios de la Espada",en:"Sword God"}, holder:"gal_farion", sym:"sword",
-    d:{es:"Gal Farion, cabeza del estilo Dios de la Espada y señor del Santuario de la Espada.",
-       en:"Gal Farion, head of the Sword God Style and master of the Sword Sanctuary."}},
-  { n:7, title:{es:"Dios del Norte",en:"North God"}, holder:"alexander", sym:"wolf",
-    d:{es:"Alexander Rybak, Kalman III, heredero del estilo Dios del Norte y portador de una espada del Rey Dragón. Más adelante el puesto cambia de manos.",
-       en:"Alexander Rybak, Kalman III, heir of the North God Style and wielder of a King Dragon sword. Later the seat changes hands."}}
+MT.sevenPowers = (() => {
+  const W = p => 'https://static.wikia.nocookie.net/mushokutensei/images/' + p;
+  return [
+  { n:1, title:{es:"Dios de la Técnica",en:"Technique God"}, jp:"技神 · Gishin", holder:"laplace", sym:"hand", status:{es:"Desaparecido",en:"Missing"},
+    motif:W("8/82/Technique_God_motif.png/revision/latest?cb=20210712111216"), img:W("8/82/Technique_God_motif.png/revision/latest?cb=20210712111216"),
+    d:{es:"La mitad de Laplace que conservó su raza dragón, su memoria y todo su conocimiento tras ser partido por el Dios de la Lucha hace 4200 años. Creó el sistema de los Siete Grandes Poderes, probablemente para encontrar a alguien capaz de derrotar a un dios, y se colocó a sí mismo en el primer puesto. Su paradero es desconocido; conserva el puesto aunque Orsted sea más fuerte, porque nadie lo ha derrotado.",
+       en:"The half of Laplace that kept his dragon blood, his memory and all his knowledge after the Fighting God split him 4,200 years ago. He created the Seven Great Powers system, probably to find someone capable of defeating a god, and placed himself in first. His whereabouts are unknown; he keeps the seat even though Orsted is stronger, because no one has defeated him."}},
+  { n:2, title:{es:"Dios Dragón",en:"Dragon God"}, jp:"龍神 · Ryūjin", holder:"orsted", sym:"dragon", status:{es:"Activo",en:"Active"},
+    motif:W("7/70/Dragon_God_motif.png/revision/latest?cb=20210712111236"),
+    d:{es:"Orsted, el centésimo Dios Dragón e hijo del Primer Dios Dragón, enviado al futuro para destruir a Hitogami. Domina prácticamente todas las técnicas y magias del mundo, pero una maldición hace que casi todos lo teman u odien al verlo, y debe ahorrar maná porque apenas lo recupera. Antes que él, el Dios Dragón Urupen subió del 4.º al 2.º puesto al derrotar al Dios Demonio en la Guerra de Laplace.",
+       en:"Orsted, the hundredth Dragon God and son of the First Dragon God, sent into the future to destroy Hitogami. He masters virtually every technique and spell in the world, but a curse makes almost everyone fear or hate him on sight, and he must save mana because he barely regenerates it. Before him, Dragon God Urupen rose from 4th to 2nd by defeating the Demon God in the Laplace War."}},
+  { n:3, title:{es:"Dios de la Lucha",en:"Fighting God"}, jp:"闘神 · Tōshin", holder:"badigadi", sym:"armor", status:{es:"La armadura conserva el puesto",en:"The armor keeps the seat"},
+    motif:W("e/e7/Fighting_God_motif.png/revision/latest?cb=20210712111301"), img:W("d/df/Golden_Armor_worn_by_Badigadi.png/revision/latest?cb=20221105213958"),
+    d:{es:"El puesto no pertenece a una persona, sino a la Armadura del Dios de la Lucha, la obra maestra de Laplace: una armadura consciente que contiene más de mil técnicas secretas, anula casi toda la magia —incluso de rango Emperador— y se repara sola. Quien la viste lucha a su máximo sin sentir cansancio ni dolor, pero la armadura va devorando su voluntad y no puede quitársela hasta morir. Su portador ideal es Badigadi: su cuerpo inmortal regenera las heridas que la armadura no cura. Hace 4200 años, con ella, Badigadi partió a Laplace en dos y separó los continentes; en 430 D.A. vuelve a vestirla en Biheiril.",
+       en:"The seat belongs not to a person but to the Fighting God Armor, Laplace's masterpiece: a sentient armor holding over a thousand secret techniques, nullifying almost all magic — even Emperor rank — and repairing itself. Its wearer fights at full strength without fatigue or pain, but the armor gradually devours their will and cannot be removed until they die. Its ideal wearer is Badigadi: his immortal body regenerates the wounds the armor cannot heal. 4,200 years ago, wearing it, Badigadi split Laplace in two and tore the continents apart; in 430 A.D. he wears it again at Biheiril."}, sp:1},
+  { n:4, title:{es:"Dios Demonio",en:"Demon God"}, jp:"魔神 · Majin", holder:"laplace", sym:"horn", status:{es:"Sellado",en:"Sealed"},
+    motif:W("8/8e/Demon_God_motif.png/revision/latest?cb=20210712111326"), img:W("7/72/Mushoku_Tensei_Laplace.jpg/revision/latest?cb=20180117190211"),
+    d:{es:"La mitad de Laplace que conservó su sangre demoníaca y su odio, que con el tiempo olvidó a Hitogami y se volvió contra toda la humanidad. Hace unos mil años unificó el Continente Demoníaco y desató la Guerra de Laplace. Ocupaba el 2.º puesto hasta que Urupen lo derrotó y lo hizo caer al 4.º. Fue sellado por los héroes; se espera que reencarne hacia el año 507.",
+       en:"The half of Laplace that kept his demon blood and his hatred, which over time forgot Hitogami and turned against all of humanity. About a thousand years ago he unified the Demon Continent and unleashed the Laplace War. He held 2nd place until Urupen defeated him and dropped him to 4th. He was sealed by the heroes; he is expected to reincarnate around the year 507."}},
+  { n:5, title:{es:"Dios de la Muerte",en:"Death God"}, jp:"死神 · Shinigami", holder:"randolph", sym:"skull", status:{es:"Activo",en:"Active"},
+    motif:W("6/64/Death_God_motif.png/revision/latest?cb=20210712111344"),
+    d:{es:"Randolph Marianne, espadachín de aspecto cadavérico, maestro del engaño y Emperador del Norte. Lleva años retirado como cocinero en el Reino del Rey Dragón y ha perdido parte de su fuerza, pero conserva el puesto. Su predecesor fue Laxus. En el futuro, el puesto pasará a Sieghart Saladin Greyrat, hijo de Rudeus.",
+       en:"Randolph Marianne, a corpse-like swordsman, master of deception and North Emperor. He has spent years retired as a cook in the King Dragon Kingdom and has lost some of his strength, but keeps the seat. His predecessor was Laxus. In the future, the seat will pass to Sieghart Saladin Greyrat, Rudeus's son."}},
+  { n:6, title:{es:"Dios de la Espada",en:"Sword God"}, jp:"剣神 · Kenshin", holder:"gal_farion", sym:"sword", status:{es:"Activo (hasta 425)",en:"Active (until 425)"},
+    motif:W("c/c9/Sword_God_motif.png/revision/latest?cb=20210712111403"),
+    d:{es:"Gal Farion, cabeza del estilo Dios de la Espada y señor del Santuario de la Espada, maestro de Eris. Cae en la guerra de Asura en 425 D.A. Su sucesor como Dios de la Espada —y en el 6.º puesto— es Jino Britz, el tímido aprendiz del Santuario.",
+       en:"Gal Farion, head of the Sword God Style, lord of the Sword Sanctuary and Eris's master. He falls in the Asura war in 425 A.D. His successor as Sword God — and in 6th place — is Jino Britz, the Sanctuary's shy apprentice."}},
+  { n:7, title:{es:"Dios del Norte",en:"North God"}, jp:"北神 · Hokushin", holder:"alexander", sym:"wolf", status:{es:"Activo (hasta 430)",en:"Active (until 430)"},
+    motif:W("3/3f/North_God_motif.png/revision/latest?cb=20210712111419"),
+    d:{es:"Alexander Rybak, Kalman III, nieto de Kalman I y Atofe, portador de la espada del Rey Dragón Kajakut, que manipula la gravedad. Lo precedieron Kalman I y Kalman II. Tras la batalla de Biheiril (430 D.A.) el 7.º puesto pasa a Rudeus Greyrat, con el título de «Cenagal».",
+       en:"Alexander Rybak, Kalman III, grandson of Kalman I and Atofe, wielder of the King Dragon sword Kajakut, which manipulates gravity. Kalman I and Kalman II preceded him. After the battle of Biheiril (430 A.D.) the 7th seat passes to Rudeus Greyrat, under the title \"Quagmire\"."}}
+  ];
+})();
+
+/* Cómo cambió el ranking con el tiempo */
+MT.powerHistory = [
+  { when:{es:"Orden inicial (tras partir a Laplace)",en:"Initial order (after Laplace was split)"},
+    seats:[["1","technique","laplace"],["2","demon","laplace"],["3","fighting","badigadi"],["4","dragon","urupen"]] },
+  { when:{es:"Guerra de Laplace (~0 D.A.)",en:"Laplace War (~0 A.D.)"}, note:{es:"Urupen derrota al Dios Demonio: el Dios Dragón sube al 2.º y el Dios Demonio cae al 4.º.",en:"Urupen defeats the Demon God: the Dragon God rises to 2nd and the Demon God falls to 4th."},
+    seats:[["2","dragon","urupen"],["4","demon","laplace"],["7","north","kalman1"]] },
+  { when:{es:"418 D.A. (inicio de la historia)",en:"418 A.D. (start of the story)"},
+    seats:[["1","technique","laplace"],["2","dragon","orsted"],["3","fighting","badigadi"],["4","demon","laplace"],["5","death","randolph"],["6","sword","gal_farion"],["7","north","alexander"]] },
+  { when:{es:"430 D.A. (tras Biheiril)",en:"430 A.D. (after Biheiril)"}, sp:1,
+    seats:[["1","technique","laplace"],["2","dragon","orsted"],["3","fighting","badigadi"],["4","demon","laplace"],["5","death","randolph"],["6","sword","jino"],["7","quagmire","rudeus"]] },
+  { when:{es:"Más adelante",en:"Later"}, sp:1, seats:[["5","death","sieghart"]] }
+];
+MT.powerTitles = { technique:{es:"Dios de la Técnica",en:"Technique God"}, dragon:{es:"Dios Dragón",en:"Dragon God"}, fighting:{es:"Dios de la Lucha",en:"Fighting God"}, demon:{es:"Dios Demonio",en:"Demon God"},
+  death:{es:"Dios de la Muerte",en:"Death God"}, sword:{es:"Dios de la Espada",en:"Sword God"}, north:{es:"Dios del Norte",en:"North God"}, quagmire:{es:"«Cenagal»",en:"\"Quagmire\""} };
+
+/* Guerreros de nivel divino fuera del ranking */
+MT.godTier = [
+  { who:"reida", title:{es:"Diosa del Agua",en:"Water God"}, d:{es:"Dominó tres de los Cinco Secretos del estilo Dios del Agua y combinó los dos más difíciles en el «Reino de la Espada Despojadora», considerado un sexto secreto fantasma.",en:"Mastered three of the Water God Style's Five Secret Arts and combined the two hardest into the \"Deprivation Sword Kingdom\", considered a phantom sixth secret."}},
+  { who:"isolde", title:{es:"Diosa del Agua (sucesora)",en:"Water God (successor)"}, d:{es:"Siendo Emperador del Agua resistió durante largo rato los golpes del Dios de la Lucha Badigadi; después hereda el título de Reida.",en:"As a Water Emperor she withstood the Fighting God Badigadi's blows for a long time; she later inherits Reida's title."}, sp:1},
+  { who:"perugius", title:{es:"Rey Dragón Acorazado",en:"Armored Dragon King"}, d:{es:"Rango Dios en magia de invocación y de barreras. Solo no vence a un miembro del ranking, pero con el Chaos Breaker y sus espíritus su poder se dispara.",en:"God rank in summoning and barrier magic. Alone he cannot beat a ranked Power, but with the Chaos Breaker and his spirits his strength soars."}},
+  { who:"atofe", title:{es:"Reina Demonio Inmortal",en:"Immortal Demon Queen"}, d:{es:"Comparable a los puestos más bajos del ranking, aproximadamente al nivel de un Dios del Norte.",en:"Comparable to the ranking's lower seats, roughly on par with a North God."}},
+  { who:"ars_g", title:{es:"Dios del Viento",en:"Wind God"}, d:{es:"El hijo de Rudeus y Eris combina el estilo Dios de la Espada con magia de viento sin conjuro y alcanza un nivel divino; Orsted y Kalman III lo reconocen como uno de los mejores espadachines de su época.",en:"Rudeus and Eris's son combines the Sword God Style with chantless wind magic and reaches divine level; Orsted and Kalman III recognize him as one of the finest swordsmen of his era."}, sp:1},
+  { who:null, name:"Malta", title:{es:"Dios Ogro",en:"Ogre God"}, d:{es:"Señor de los ogros de Biheiril, descrito como de un nivel cercano a los Siete Grandes Poderes.",en:"Lord of the Biheiril ogres, described as close to the level of the Seven Great Powers."}, sp:1}
 ];

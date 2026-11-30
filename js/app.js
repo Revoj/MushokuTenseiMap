@@ -27,7 +27,7 @@
   const eventsOf = cid => MT.events.filter(e => e.who.includes(cid));
 
   /* ---------- Navegación ---------- */
-  const NAV = ['map', 'characters', 'family', 'timeline', 'events', 'rankings', 'nations', 'cosmos', 'magic'];
+  const NAV = ['map', 'characters', 'family', 'timeline', 'events', 'rankings', 'nations', 'cosmos', 'magic', 'swords'];
   function renderNav() {
     $('#mainnav').innerHTML = NAV.map(k => `<a href="#/${k}" data-k="${k}">${Art.icon(k)}<span>${U().nav[k]}</span></a>`).join('');
     markNav();
@@ -54,7 +54,7 @@
 
   function viewHome() {
     const u = U();
-    const pt = { map: ['mountain', 'm'], characters: ['night', 'c'], family: ['capital', 'f'], timeline: ['myth', 't'], events: ['war', 'e'], rankings: ['catastrophe', 'r'], nations: ['capital', 'n'], cosmos: ['myth', 'k'], magic: ['school', 'g'] };
+    const pt = { map: ['mountain', 'm'], characters: ['night', 'c'], family: ['capital', 'f'], timeline: ['myth', 't'], events: ['war', 'e'], rankings: ['catastrophe', 'r'], nations: ['capital', 'n'], cosmos: ['myth', 'k'], magic: ['school', 'g'], swords: ['war', 's'] };
     const sym = { characters: 'star', rankings: 'swords', cosmos: 'circle', magic: 'flame', timeline: 'candle', events: 'eye', nations: 'crown', map: 'path' };
     return `<section class="hero"><div class="hero-art">${Art.hero()}</div>
       <div class="hero-inner"><div class="eyebrow">${u.heroEyebrow}</div><h1>${u.heroTitle}</h1><p class="lead">${u.heroLead}</p>
@@ -271,9 +271,16 @@
     const u = U();
     const seven = MT.sevenPowers.map(p => {
       const h = p.holder && C[p.holder];
-      return `<div class="power frame"><div class="num">${p.n}</div><div class="emb">${h ? Art.portrait(h) : Art.emblem(p.sym, '#d4ac55', p.n)}</div>
-        <div><h3>${L(p.title)}</h3><div class="holder">${h ? spWrap(h.sp, `<a href="#/character/${h.id}">${esc(h.n)}</a>`, 'span') : u.vacant}</div><p>${L(p.d)}</p></div></div>`;
+      const fb = h ? Art.portrait(h) : Art.emblem(p.sym, '#d4ac55', p.n);
+      const pic = p.img ? Art.photo(p.img, fb) : fb;
+      return spWrap(p.sp, `<div class="power frame"><div class="num">${p.n}</div><div class="emb${p.img ? ' wide' : ''}">${pic}</div>
+        <div><div class="ptitle"><h3>${L(p.title)}</h3><span class="jp">${p.jp || ''}</span>${p.status ? `<span class="tag">${L(p.status)}</span>` : ''}</div>
+        <div class="holder">${h ? spWrap(h.sp, `<a href="#/character/${h.id}">${esc(h.n)}</a>`, 'span') : u.vacant}</div><p>${L(p.d)}</p></div>
+        ${p.motif ? `<img class="motif" src="${p.motif}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>`);
     }).join('');
+    const seat = ([n, t, who]) => { const c = C[who]; return spWrap(c && c.sp, `<a class="seat" href="${c ? `#/character/${c.id}` : '#'}"><b>${n}</b>${c ? `<span class="mini">${Art.portrait(c)}</span>` : ''}<span><small>${L(MT.powerTitles[t])}</small>${c ? esc(c.n.split(' (')[0]) : '—'}</span></a>`, 'span'); };
+    const history = `<div class="phist">${MT.powerHistory.map(r => spWrap(r.sp, `<div class="prow parch"><div class="pwhen">${L(r.when)}${r.note ? `<p>${L(r.note)}</p>` : ''}</div><div class="pseats">${r.seats.map(seat).join('')}</div></div>`)).join('')}</div>`;
+    const gods = `<div class="godtier">${MT.godTier.map(g => { const c = g.who && C[g.who]; return spWrap(g.sp, `<${c ? `a href="#/character/${c.id}"` : 'div'} class="gcard parch"><span class="mini">${c ? Art.portrait(c) : Art.emblem('star', '#d4ac55', 3)}</span><div><b>${c ? esc(c.n) : esc(g.name)}</b><small>${L(g.title)}</small><p>${L(g.d)}</p></div></${c ? 'a' : 'div'}>`); }).join('')}</div>`;
     const tierCols = { SSS: '#f3d78f', SS: '#e8a25a', S: '#d4605a', A: '#b07be0', B: '#6aa8e8', C: '#7fd6a0', D: '#a79f8c' };
     const tiers = Object.keys(tierCols).map(t => {
       const cs = MT.characters.filter(c => c.tier === t).sort((a, b) => b.pw - a.pw);
@@ -284,6 +291,8 @@
       ${MT.ranks.map((r, i) => { const who = MT.characters.filter(c => (c.magic && c.magic[0] === i) || (c.sword && c.sword[1] === i)); return `<tr><td>${i + 1}</td><td><b>${L(r)}</b></td><td>${who.map(c => spWrap(c.sp, `<a href="#/character/${c.id}">${esc(c.n)}</a>`, 'span')).join(', ') || '—'}</td></tr>`; }).join('')}
       </tbody></table></div>`;
     const body = `<h2 class="sec">${u.sevenTitle}</h2><p class="note">${u.sevenNote}</p><div class="powers">${seven}</div>
+      <h2 class="sec">${u.phTitle}</h2><p class="note">${u.phNote}</p>${history}
+      <h2 class="sec">${u.gtTitle}</h2><p class="note">${u.gtNote}</p>${gods}
       <h2 class="sec">${u.tierTitle}</h2><p class="note">${u.tierNote}</p><div class="tiers">${tiers}</div>
       <h2 class="sec">${u.scaleTitle}</h2>${scale}`;
     return page(u.nav.rankings, u.rkTitle, u.rkLead, body);
@@ -328,10 +337,55 @@
     const u = U();
     const cols = ['#a79f8c', '#7fd6a0', '#6aa8e8', '#b07be0', '#d4605a', '#e8a25a', '#f3d78f'];
     const ladder = `<div class="ranks-ladder">${MT.ranks.map((r, i) => `<div class="rung" style="background:${cols[i]};height:${60 + i * 18}px">${L(r)}<small>${i + 1}</small></div>`).join('')}</div><p class="note">${u.ranksNote}</p>`;
+    const methods = `<div class="methods">${MT.castMethods.map(m => `<article class="method frame"><span class="mi">${Art.icon(m.icon)}</span><h3>${L(m.n)}</h3><p>${L(m.d)}</p></article>`).join('')}</div>`;
+    const facts = `<div class="facts-grid">${MT.magicFacts.map(f => `<div class="fact parch"><h4>${L(f.t)}</h4><p>${L(f.d)}</p></div>`).join('')}</div>`;
     const schools = MT.magic.map(m => `<article class="school parch"><div class="art">${Art.schoolArt(m)}</div><div class="sb"><h3>${L(m.n)}</h3><p>${L(m.d)}</p></div></article>`).join('');
-    const styles = MT.swordStyles.map(s => `<article class="school frame"><div class="art">${Art.emblem({ swordgod: 'flame', watergod: 'drop', northgod: 'wolf' }[s.id], s.col, Art.hash(s.id))}</div>
-      <div class="sb"><h3 style="color:var(--gold-2)">${L(s.n)}</h3><p style="color:var(--muted)">${L(s.d)}</p><div class="avatars" style="margin-top:.6rem">${s.who.filter(w => C[w]).map(w => spWrap(C[w].sp, `<a href="#/character/${w}" title="${esc(C[w].n)}">${Art.portrait(C[w])}</a>`, 'span')).join('')}</div></div></article>`).join('');
-    return page(u.nav.magic, u.mTitle, u.mLead, `<h2 class="sec">${u.ranksT}</h2>${ladder}<h2 class="sec">${u.schoolsT}</h2><div class="schools">${schools}</div><h2 class="sec">${u.stylesT}</h2><div class="schools">${styles}</div>`);
+    const tabs = `<div class="spell-tabs" role="tablist">${MT.spellSchools.map((s, i) => `<button class="chip ${i ? '' : 'on'}" role="tab" data-school="${s.id}" aria-selected="${!i}"><i style="background:${s.col}"></i>${L(s.n)} <small>${MT.spells.filter(x => x.school === s.id).length}</small></button>`).join('')}</div>`;
+    const eyes = `<div class="eyes-intro parch">${MT.demonEyesIntro.img ? `<div class="ei-img">${Art.photo(MT.demonEyesIntro.img, Art.emblem('eye', '#9b7be0', 7))}</div>` : ''}<p>${L(MT.demonEyesIntro.d)}</p></div>
+      <div class="eyes">${MT.demonEyes.map(e => `<article class="eye frame"><div class="em">${e.img ? Art.photo(e.img, Art.emblem('eye', '#9b7be0', Art.hash(e.id))) : Art.emblem('eye', '#9b7be0', Art.hash(e.id))}</div>
+        <div class="eb"><h3>${L(e.n)}</h3><p>${L(e.d)}</p>${whoList(e.who, e.names)}</div></article>`).join('')}</div>`;
+    return page(u.nav.magic, u.mTitle, u.mLead, `<h2 class="sec">${u.ranksT}</h2>${ladder}
+      <h2 class="sec">${u.castT}</h2>${methods}
+      <h2 class="sec">${u.factsT}</h2>${facts}
+      <h2 class="sec">${u.schoolsT}</h2><div class="schools">${schools}</div>
+      <h2 class="sec" id="grimoire">${u.grimoireT}</h2><p class="note">${u.grimoireNote}</p><div class="grimoire">${tabs}<div id="spellList"></div></div>
+      <h2 class="sec" id="eyes">${u.eyesT}</h2>${eyes}
+      <p style="margin-top:2rem"><a class="btn" href="#/swords">${Art.icon('swords')} ${u.toSwords}</a></p>`);
+  }
+  const whoList = (ids = [], names = []) => {
+    const cs = (ids || []).filter(w => C[w]).map(w => C[w]);
+    if (!cs.length && !(names || []).length) return '';
+    return `<div class="who-line">${cs.map(c => spWrap(c.sp, `<a href="#/character/${c.id}" title="${esc(c.n)}" class="wl"><span class="mini">${Art.portrait(c)}</span><span>${esc(c.n.split(' ')[0])}</span></a>`, 'span')).join('')}${(names || []).map(n => `<span class="wl nm">${esc(n)}</span>`).join('')}</div>`;
+  };
+  function bindMagic() {
+    const u = U(), box = $('#spellList'); if (!box) return;
+    const sym = { water: 'drop', fire: 'flame', wind: 'leaf', earth: 'rock', melded: 'circle', healing: 'heal', detox: 'leaf', barrier: 'rings', divine: 'sun', summon: 'circle', unique: 'spark' };
+    const render = id => {
+      const sc = MT.spellSchools.find(s => s.id === id), list = MT.spells.filter(s => s.school === id);
+      const groups = [0, 1, 2, 3, 4, 5, 6, null].map(r => [r, list.filter(s => s.rank === r)]).filter(([, l]) => l.length);
+      box.innerHTML = groups.map(([r, l]) => `<div class="rank-group"><div class="rg-head"><span class="rg-badge" style="--c:${sc.col}">${r === null ? '?' : r + 1}</span>${r === null ? u.rankNone : L(MT.ranks[r])}</div>
+        <div class="spells">${l.map(s => spWrap(s.sp, `<article class="spell frame"><div class="sm">${s.img ? Art.photo(s.img, Art.emblem(sym[id] || 'star', sc.col, Art.hash(s.n.en))) : Art.emblem(sym[id] || 'star', sc.col, Art.hash(s.n.en))}${s.img ? `<span class="anim">GIF</span>` : ''}</div>
+          <div class="sb"><h4>${L(s.n)}${lang === 'es' && s.n.en !== s.n.es ? ` <small>${esc(s.n.en)}</small>` : ''}</h4><p>${L(s.d)}</p>${whoList(s.who)}</div></article>`)).join('')}</div></div>`).join('');
+      bindSpoilers();
+    };
+    $$('.spell-tabs .chip').forEach(b => b.onclick = () => { $$('.spell-tabs .chip').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', x === b); }); render(b.dataset.school); });
+    render(MT.spellSchools[0].id);
+  }
+  function viewSwords() {
+    const u = U();
+    const aura = `<div class="aura parch"><div class="tri">${Art.emblem('swords', '#d4ac55', 5)}</div><div><h3>${u.auraT}</h3><p>${L(MT.battleAura)}</p></div></div>`;
+    const nav = `<nav class="era-nav">${MT.swordSchools.map(s => `<a class="chip" href="#ss-${s.id}"><span class="dot" style="background:${s.col}"></span>${L(s.n)}</a>`).join('')}</nav>`;
+    const schools = MT.swordSchools.map(s => {
+      const tech = `<div class="techs">${s.techniques.map(t => `<article class="tech frame"><div class="tm">${t.img ? Art.photo(t.img, Art.emblem(s.sym, s.col, Art.hash(t.n.en))) : Art.emblem(s.sym, s.col, Art.hash(t.n.en))}</div>
+        <div class="tb"><h4>${L(t.n)}</h4><p>${L(t.d)}</p>${whoList(t.who)}</div></article>`).join('')}</div>`;
+      const ranks = `<div class="sranks">${[6, 5, 4, 3, 2, 1, 0].map(r => { const d = s.ranks[r], ro = s.roster[r] || {};
+        if (!d && !ro.who && !ro.names) return ''; return `<div class="srank"><div class="sr-name" style="--c:${s.col}"><b>${r + 1}</b>${L(MT.swordRanks[r])}</div><div class="sr-body">${d ? `<p>${L(d)}</p>` : ''}${whoList(ro.who, ro.names)}</div></div>`; }).join('')}</div>`;
+      return `<section class="sschool" id="ss-${s.id}" style="--c:${s.col}">
+        <div class="ss-head frame"><div class="ss-img">${Art.photo(s.img, Art.emblem(s.sym, s.col, Art.hash(s.id)))}</div>
+          <div class="ss-txt"><div class="eyebrow">${u.hq}: <a href="#/place/${s.hq}">${placeName(s.hq)}</a></div><h2>${L(s.n)}</h2><p class="motto">${L(s.motto)}</p><p>${L(s.d)}</p></div></div>
+        <h3 class="sub">${u.techniquesT}</h3>${tech}<h3 class="sub">${u.rosterT}</h3>${ranks}</section>`;
+    }).join('');
+    return page(u.nav.swords, u.swTitle, u.swLead, `${aura}${nav}${schools}`);
   }
 
   const viewNotFound = () => `<section class="page"><div class="empty"><div style="max-width:260px;margin:0 auto">${Art.emblem('circle', '#6fe0d2', 9)}</div><p>${U().notFound}</p><a class="btn" href="#/">${U().nav.home}</a></div></section>`;
@@ -450,7 +504,7 @@
   const ROUTES = {
     '': [viewHome], map: [viewMap, bindMap], characters: [viewCharacters, bindCharacters], character: [viewCharacter], family: [viewFamily, bindFamily],
     place: [viewPlace], timeline: [viewTimeline, bindTimeline], events: [viewEvents, bindEvents], event: [viewEvent],
-    rankings: [viewRankings], nations: [viewNations], cosmos: [viewCosmos, bindCosmos], magic: [viewMagic]
+    rankings: [viewRankings], nations: [viewNations], cosmos: [viewCosmos, bindCosmos], magic: [viewMagic, bindMagic], swords: [viewSwords]
   };
   let lastPath = null;
   function route() {
